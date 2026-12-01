@@ -8,7 +8,7 @@ const LS_KEY = "portfolio_projects_override";
 /** يترجم أخطاء Supabase الشائعة لرسائل عربية واضحة */
 function friendlyError(err: any): Error {
   const msg = String(err?.message || err || "");
-  if (msg.includes("video_link") || msg.includes("facebook_link") || msg.includes("instagram_link") || msg.includes("tiktok_link")) {
+  if (msg.includes("video_link") || msg.includes("facebook_link") || msg.includes("instagram_link") || msg.includes("tiktok_link") || msg.includes("snapchat_link")) {
     return new Error("أعمدة الفيديو/التواصل ناقصة في الجدول — شغّلي ملف add-social.sql في Supabase SQL Editor ثم أعيدي المحاولة");
   }
   if (msg.includes("permission denied")) {
@@ -41,6 +41,8 @@ function rowToProject(row: any): Project {
     facebookLink: row.facebook_link ?? undefined,
     instagramLink: row.instagram_link ?? undefined,
     tiktokLink: row.tiktok_link ?? undefined,
+    snapchatLink: row.snapchat_link ?? undefined,
+    createdAt: row.created_at ?? undefined,
     appLink: row.app_link ?? undefined,
     apkLink: row.apk_link ?? undefined,
     prototypeLink: row.prototype_link ?? undefined,
@@ -65,6 +67,7 @@ function projectToRow(p: Project): any {
     facebook_link: p.facebookLink ?? null,
     instagram_link: p.instagramLink ?? null,
     tiktok_link: p.tiktokLink ?? null,
+    snapchat_link: p.snapchatLink ?? null,
     app_link: p.appLink ?? null,
     apk_link: p.apkLink ?? null,
     prototype_link: p.prototypeLink ?? null,

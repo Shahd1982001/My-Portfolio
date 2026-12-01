@@ -29,6 +29,8 @@ export interface Project {
   facebookLink?: string;
   instagramLink?: string;
   tiktokLink?: string;
+  snapchatLink?: string;
+  createdAt?: string;
   appLink?: string;
   apkLink?: string;
   details?: ProjectDetails;

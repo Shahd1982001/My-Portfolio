@@ -15,6 +15,7 @@ create table if not exists projects (
   facebook_link text,
   instagram_link text,
   tiktok_link text,
+  snapchat_link text,
   app_link text,
   apk_link text,
   prototype_link text,
