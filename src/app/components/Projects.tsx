@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Sparkles } from "lucide-react";
+import { Sparkles, ArrowUpRight, LayoutGrid } from "lucide-react";
 import { projectsData } from "../data/projectsData";
 import { ProjectCard } from "./ProjectCard";
 
@@ -8,54 +8,61 @@ interface ProjectsProps {
 }
 
 export function Projects({ onViewMore }: ProjectsProps) {
-  const featuredProjects = projectsData.slice(0, 3);
+  const featured = projectsData.slice(0, 4);
 
   return (
-    <section id="projects" className="py-24 px-8 bg-gradient-to-b from-white via-purple-50/30 to-lavender-50/50 relative overflow-hidden">
-      {/* Background decorative shapes */}
-      <div className="absolute top-20 right-10 w-72 h-72 bg-purple-200/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-40 left-20 w-96 h-96 bg-lavender-200/20 rounded-full blur-3xl"></div>
+    <section
+      id="projects"
+      className="py-16 sm:py-24 px-6 sm:px-8 bg-gradient-to-b from-white via-purple-50/25 to-[#fbf7ff] relative overflow-hidden"
+      aria-labelledby="projects-title"
+    >
+      <div aria-hidden className="absolute top-24 right-10 w-72 h-72 bg-purple-200/20 rounded-full blur-3xl" />
+      <div aria-hidden className="absolute bottom-40 left-10 w-96 h-96 bg-lavender-200/15 rounded-full blur-3xl" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center space-y-4 mb-16"
+          transition={{ duration: 0.5 }}
+          className="mx-auto max-w-3xl text-center space-y-4"
         >
-          <div className="inline-flex items-center gap-2 px-5 py-2 bg-purple-50 rounded-full border border-purple-100">
-            <Sparkles className="w-4 h-4 text-purple-500" />
-            <span className="text-sm tracking-wide text-purple-600 uppercase">My Portfolio</span>
-          </div>
-
-          <h2 className="text-5xl font-light">
-            Featured <span className="bg-gradient-to-r from-purple-600 to-lavender-500 bg-clip-text text-transparent">Projects</span>
+          <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 border border-purple-100 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-purple-700 uppercase">
+            <Sparkles className="w-4 h-4" /> Portfolio
+          </span>
+          <h2 id="projects-title" className="text-3xl sm:text-5xl font-light tracking-tight text-slate-900">
+            Featured <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">Projects</span>
           </h2>
+          <p className="text-sm sm:text-[15px] leading-7 text-slate-600">
+            A curated set — UI/UX, web & graphic. Tap any card for bilingual case study, tools & Figma links.
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 pt-2">
+            {["UI/UX Design", "Website", "Graphic Design"].map((c) => (
+              <span key={c} className="rounded-full bg-white border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600">{c}</span>
+            ))}
+          </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {featuredProjects.map((project, index) => (
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          {featured.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
 
-        {projectsData.length > 3 ? (
-          <div className="mt-12 text-center">
-            <button
-              type="button"
-              onClick={onViewMore}
-              className="inline-flex items-center justify-center rounded-full bg-purple-600 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-200/50 transition hover:bg-purple-700"
-            >
-              View All Projects
-            </button>
-          </div>
-        ) : null}
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={onViewMore}
+            className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 hover:bg-black transition"
+          >
+            <LayoutGrid className="w-4 h-4" /> View all {projectsData.length} projects <ArrowUpRight className="w-4 h-4" />
+          </button>
+          <p className="text-xs text-slate-500">or filter by category on the next page</p>
+        </div>
       </div>
 
-      {/* Bottom decorative wave */}
-      <svg className="absolute bottom-0 left-0 w-full h-24 opacity-10" viewBox="0 0 1200 100" preserveAspectRatio="none">
-        <path d="M0,50 Q300,80 600,50 T1200,50 L1200,100 L0,100 Z" fill="#9333ea" />
+      <svg aria-hidden className="absolute bottom-0 left-0 w-full h-16 opacity-[0.06]" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <path d="M0,60 Q300,90 600,60 T1200,60 L1200,100 L0,100 Z" fill="#7c3aed" />
       </svg>
     </section>
   );

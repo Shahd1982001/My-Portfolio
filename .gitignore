@@ -1,1 +1,11 @@
 node_modules
+dist
+.env
+.env.local
+.DS_Store
+*.log
+coverage
+
+# Large original asset zip — keep repo lean
+Minimalist Portfolio Website Layout.zip
+public/images/.DS_Store

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Image as ImageIcon, ExternalLink } from "lucide-react";
 import { Project } from "../data/projectsData";
 import { ProjectDetailsModal } from "./ProjectDetailsModal";
 
@@ -10,79 +10,86 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
-  const [detailsOpen, setDetailsOpen] = useState(false);
-  const cardImageSrc = project.imageSrc ?? project.gallery?.[0];
+  const [open, setOpen] = useState(false);
+  const cover = project.imageSrc ?? project.gallery?.[0];
 
   return (
     <>
-      <ProjectDetailsModal
-        isOpen={detailsOpen}
-        project={project}
-        onClose={() => setDetailsOpen(false)}
-      />
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      whileHover={{ scale: 1.02, y: -8 }}
-      onClick={() => setDetailsOpen(true)}
-      className="group relative p-8 bg-white/80 backdrop-blur-sm rounded-3xl border border-purple-100/50 shadow-lg shadow-purple-100/50 hover:shadow-2xl hover:shadow-purple-200/50 transition-all duration-300 cursor-pointer overflow-hidden"
-    >
-      {/* Gradient overlay */}
-      <div
-        className={`absolute top-0 right-0 w-40 h-40 bg-gradient-to-br ${project.gradient} opacity-10 group-hover:opacity-20 rounded-full blur-2xl transition-opacity duration-300 -mr-10 -mt-10`}
-      ></div>
+      <ProjectDetailsModal isOpen={open} project={project} onClose={() => setOpen(false)} />
 
-      <div className="relative z-10">
-        <div className="flex items-start justify-between mb-4">
-          <div
-            className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${project.gradient} flex items-center justify-center shadow-lg`}
-          >
-            <Sparkles className="w-6 h-6 text-white" />
-          </div>
+      <motion.article
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: index * 0.06 }}
+        onClick={() => setOpen(true)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setOpen(true)}
+        aria-label={`Open details for ${project.title}`}
+        className="group relative overflow-hidden rounded-[2rem] bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:border-purple-200 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+      >
+        {/* top accent */}
+        <div className={`h-1.5 w-full bg-gradient-to-r ${project.gradient} opacity-90`} />
 
-          <motion.div className="opacity-0 group-hover:opacity-100 transition-opacity" whileHover={{ x: 5 }}>
-            <ArrowRight className="w-5 h-5 text-purple-500" />
-          </motion.div>
-        </div>
-
-        {cardImageSrc ? (
-          <div className="mb-6 w-full overflow-hidden rounded-3xl border border-purple-100/50 bg-slate-100 shadow-sm transition group-hover:shadow-lg">
+        {cover ? (
+          <div className="relative overflow-hidden bg-slate-100">
             <img
-              src={cardImageSrc}
-              alt={project.imageAlt ?? project.title}
-              className="h-56 w-full object-cover transition duration-300 group-hover:scale-105"
+              src={cover}
+              alt={project.imageAlt ?? `${project.title} cover`}
+              loading="lazy"
+              decoding="async"
+              className="h-56 sm:h-[15rem] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition" />
+            <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur px-3 py-1 text-xs font-semibold text-slate-700 shadow">
+              <ImageIcon className="w-3.5 h-3.5" /> {project.category}
+            </span>
+            <span className="absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow opacity-0 group-hover:opacity-100 transition">
+              <ArrowUpRight className="w-4 h-4 text-slate-700" />
+            </span>
           </div>
-        ) : null}
-
-        <h3 className="text-2xl mb-3 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
-          {project.title}
-        </h3>
-
-        <p className="text-sm uppercase tracking-[0.2em] text-purple-600 mb-3">{project.category}</p>
-
-        {project.tools && project.tools.length > 0 && (
-          <div className="mb-4 flex gap-2 flex-wrap">
-            {project.tools.map((tool) => (
-              <span
-                key={tool}
-                className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100/60 text-xs font-medium text-purple-700 border border-purple-200/50"
-              >
-                {tool}
-              </span>
-            ))}
+        ) : (
+          <div className={`h-40 bg-gradient-to-br ${project.gradient} grid place-items-center text-white`}>
+            <span className="text-sm font-semibold tracking-wide uppercase opacity-90">{project.category}</span>
           </div>
         )}
 
-        <p className="text-gray-600 leading-relaxed">{project.description}</p>
+        <div className="p-6 sm:p-7">
+          <div className="flex items-start justify-between gap-4">
+            <h3 className="text-xl font-semibold tracking-tight text-slate-900 group-hover:text-purple-700 transition">
+              {project.title}
+            </h3>
+            {(project.websiteLink || project.designFileLink) && (
+              <span className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                <ExternalLink className="w-3.5 h-3.5" /> Details
+              </span>
+            )}
+          </div>
 
+          <p className="mt-2 text-sm leading-6 text-slate-600 line-clamp-3">{project.description}</p>
 
-        {/* Decorative line */}
-        <div className="mt-6 w-16 h-0.5 bg-gradient-to-r from-purple-400 to-transparent rounded-full group-hover:w-24 transition-all duration-300"></div>
-      </div>
-    </motion.div>
+          {project.tools?.length ? (
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {project.tools.map((t) => (
+                <span
+                  key={t}
+                  className="inline-flex items-center rounded-full bg-slate-900 text-white px-2.5 py-1 text-xs font-medium"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
+          <div className="mt-5 flex items-center justify-between">
+            <span className="text-xs font-semibold text-purple-700 group-hover:underline underline-offset-4">
+              View case study →
+            </span>
+            <span className="h-1 w-12 bg-gradient-to-r from-purple-500 to-transparent rounded-full group-hover:w-16 transition-all" />
+          </div>
+        </div>
+      </motion.article>
     </>
   );
 }
