@@ -49,6 +49,10 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
   const [form, setForm] = useState<Partial<Project>>(emptyForm);
   const [toolsInput, setToolsInput] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [listQuery, setListQuery] = useState("");
+  const [filterCat, setFilterCat] = useState("All");
+  const [filterYear, setFilterYear] = useState("All");
+  const [sortBy, setSortBy] = useState<"newest" | "oldest" | "title">("newest");
   const [toast, setToast] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLInputElement>(null);
@@ -93,6 +97,27 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
   };
 
   const categories = [...new Set(projects.map((p) => p.category))].sort();
+
+  // حقول صفحات السوشيال تطلع بس لكاتالوج الدعوات
+  const isInviteCategory = (c: string) => /دعو|invit|wedding|engagement|زفاف|خطوب/i.test(c || "");
+
+  // سنوات المشاريع (من created_at) للفلترة
+  const years = [...new Set(projects.map((p) => (p.createdAt ? new Date(p.createdAt).getFullYear() : null)).filter(Boolean))].sort((a, b) => (b as number) - (a as number)) as number[];
+
+  const visibleProjects = projects
+    .filter((p) => (filterCat === "All" ? true : p.category === filterCat))
+    .filter((p) => (filterYear === "All" ? true : p.createdAt && new Date(p.createdAt).getFullYear() === Number(filterYear)))
+    .filter((p) => {
+      const q = listQuery.trim().toLowerCase();
+      if (!q) return true;
+      return [p.title, p.id, p.category, ...(p.tools ?? [])].join(" ").toLowerCase().includes(q);
+    })
+    .sort((a, b) => {
+      if (sortBy === "title") return a.title.localeCompare(b.title);
+      const ta = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const tb = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return sortBy === "oldest" ? ta - tb : tb - ta;
+    });
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -193,6 +218,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
         facebookLink: form.facebookLink || undefined,
         instagramLink: form.instagramLink || undefined,
         tiktokLink: form.tiktokLink || undefined,
+        snapchatLink: form.snapchatLink || undefined,
         appLink: form.appLink || undefined,
         apkLink: form.apkLink || undefined,
         prototypeLink: form.prototypeLink || undefined,
@@ -327,7 +353,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
             <p><b>صورة المشروع</b> — اضغطي «رفع» واختاري من الجهاز (يترفع لـ Supabase)، أو حطي مسار /images/....</p>
             <p><b>فيديو المشروع</b> — YouTube / TikTok / Instagram / Facebook / Drive، أو ارفعي ملف (حتى 50MB). يظهر مشغّل داخل صفحة المشروع؛ ولو المنصة ما تسمحش بالتضمين يظهر زر يفتحه.</p>
             <p><b>رابط Figma / الموقع</b> — أزرار تظهر في نافذة المشروع.</p>
-            <p><b>روابط التواصل</b> — Facebook / Instagram / TikTok: أزرار إضافية في صفحة المشروع.</p>
+            <p><b>روابط الصفحة</b> — Facebook / Instagram / TikTok / Snapchat: أزرار إضافية، وتظهر بس لكاتالوج الدعوات.</p>
             
             <p className="sm:col-span-2 flex items-start gap-2 rounded-xl bg-emerald-50 border border-emerald-100 p-2.5 text-emerald-800">
               <Smartphone className="w-4 h-4 mt-0.5 shrink-0" />
@@ -361,15 +387,65 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
             <button onClick={startAdd} className="rounded-full bg-purple-600 text-white px-4 py-2 text-sm flex items-center gap-1.5"><Plus className="w-4 h-4" /> مشروع جديد</button>
           </div>
 
+          {/* أدوات البحث والفلترة والترتيب */}
+          <div className="rounded-2xl bg-white border border-slate-200 p-3 mb-3 grid gap-2">
+            <input
+              value={listQuery}
+              onChange={(e) => setListQuery(e.target.value)}
+              placeholder="بحث بالاسم أو الـ id أو الأداة…"
+              className="w-full rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm focus:bg-white focus:border-purple-300 focus:outline-none"
+            />
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                onClick={() => setFilterCat("All")}
+                className={`rounded-full px-3 py-1 text-xs font-medium border transition ${filterCat === "All" ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-200"}`}
+              >
+                الكل ({projects.length})
+              </button>
+              {categories.map((c) => {
+                const n = projects.filter((p) => p.category === c).length;
+                const active = filterCat === c;
+                return (
+                  <button
+                    key={c}
+                    onClick={() => setFilterCat(c)}
+                    className={`rounded-full px-3 py-1 text-xs font-medium border transition ${active ? "bg-purple-600 text-white border-purple-600" : "bg-white text-purple-700 border-purple-100"}`}
+                  >
+                    {c} ({n})
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex flex-wrap gap-2 items-center">
+              <select value={sortBy} onChange={(e) => setSortBy(e.target.value as any)} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs">
+                <option value="newest">الأحدث أولاً</option>
+                <option value="oldest">الأقدم أولاً</option>
+                <option value="title">أبجدياً (A-Z)</option>
+              </select>
+              <select value={filterYear} onChange={(e) => setFilterYear(e.target.value)} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs">
+                <option value="All">كل السنوات</option>
+                {years.map((y) => (
+                  <option key={y} value={String(y)}>{y}</option>
+                ))}
+              </select>
+              {(listQuery || filterCat !== "All" || filterYear !== "All" || sortBy !== "newest") && (
+                <button
+                  onClick={() => { setListQuery(""); setFilterCat("All"); setFilterYear("All"); setSortBy("newest"); }}
+                  className="rounded-full bg-slate-900 text-white px-3 py-1.5 text-xs"
+                >
+                  مسح الفلاتر
+                </button>
+              )}
+              <span className="text-xs text-slate-400 ms-auto">ظاهر {visibleProjects.length} من {projects.length}</span>
+            </div>
+          </div>
+
           <div className="flex flex-wrap gap-1.5 mb-3">
-            {categories.map((c) => (
-              <span key={c} className="rounded-full bg-white border border-purple-100 px-3 py-1 text-xs font-medium text-purple-700">{c}</span>
-            ))}
             <span className="text-xs text-slate-400 self-center">← أي كاتالوج جديد يطلع هنا تلقائيا</span>
           </div>
 
           <div className="grid gap-3">
-            {projects.map((p) => (
+            {visibleProjects.map((p) => (
               <div key={p.id} className="rounded-2xl bg-white border border-slate-200 p-4 flex gap-3">
                 {p.imageSrc ? (
                   <img src={p.imageSrc} alt="" loading="lazy" decoding="async" className="w-16 h-16 rounded-xl object-cover border shrink-0 bg-slate-100" />
@@ -382,7 +458,10 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
                     <span className="text-xs font-normal text-purple-600 bg-purple-50 border border-purple-100 rounded-full px-2 py-0.5">{p.category}</span>
                   </p>
                   <p className="text-xs text-slate-500 line-clamp-1">{p.description}</p>
-                  <p className="text-[11px] text-slate-400">{p.tools?.join(" • ")}</p>
+                  <p className="text-[11px] text-slate-400">
+                    {p.tools?.join(" • ")}
+                    {p.createdAt ? ` · ${new Date(p.createdAt).getFullYear()}` : ""}
+                  </p>
                 </div>
                 <div className="flex flex-col gap-1">
                   <button onClick={() => startEdit(p)} className="rounded-full border px-3 py-1 text-xs flex items-center gap-1"><Pencil className="w-3 h-3" /> تعديل</button>
@@ -390,9 +469,9 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
                 </div>
               </div>
             ))}
-            {projects.length === 0 && (
+            {visibleProjects.length === 0 && (
               <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
-                ما في مشاريع بعد — اضغطي «مشروع جديد»، أو ضيفي من الجدول في Supabase.
+                ما في مشاريع مطابقة. جربي تغيير الفلتر أو اضغطي «مشروع جديد».
               </div>
             )}
           </div>
@@ -469,15 +548,18 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
               </p>
             </div>
 
-            <div className="rounded-xl border border-dashed border-sky-200 bg-sky-50/40 p-3">
-              <p className="text-xs font-medium text-sky-900 mb-1.5">روابط التواصل (اختياري)</p>
-              <div className="grid gap-2">
-                <input value={form.facebookLink || ""} onChange={(e) => setForm({ ...form, facebookLink: e.target.value })} placeholder="Facebook — رابط المنشور أو الصفحة" className={`${input} text-xs`} />
-                <input value={form.instagramLink || ""} onChange={(e) => setForm({ ...form, instagramLink: e.target.value })} placeholder="Instagram — رابط المنشور أو الـ reel" className={`${input} text-xs`} />
-                <input value={form.tiktokLink || ""} onChange={(e) => setForm({ ...form, tiktokLink: e.target.value })} placeholder="TikTok — رابط الفيديو" className={`${input} text-xs`} />
+            {isInviteCategory(form.category || "") && (
+              <div className="rounded-xl border border-dashed border-sky-200 bg-sky-50/40 p-3">
+                <p className="text-xs font-medium text-sky-900 mb-1.5">روابط صفحات الدعوة (اختياري)</p>
+                <div className="grid gap-2">
+                  <input value={form.facebookLink || ""} onChange={(e) => setForm({ ...form, facebookLink: e.target.value })} placeholder="Facebook — لينكات المنشور أو الصفحة" className={`${input} text-xs`} />
+                  <input value={form.instagramLink || ""} onChange={(e) => setForm({ ...form, instagramLink: e.target.value })} placeholder="Instagram — رابط المنشور أو الـ reel" className={`${input} text-xs`} />
+                  <input value={form.tiktokLink || ""} onChange={(e) => setForm({ ...form, tiktokLink: e.target.value })} placeholder="TikTok — رابط الفيديو" className={`${input} text-xs`} />
+                  <input value={form.snapchatLink || ""} onChange={(e) => setForm({ ...form, snapchatLink: e.target.value })} placeholder="Snapchat — رابط الفلتر أو الحساب" className={`${input} text-xs`} />
+                </div>
+                <p className="mt-1.5 text-[11px] text-sky-800/80">تظهر كأزرار في صفحة الدعوة — تطلع بس لما الكاتالوج يكون دعوات</p>
               </div>
-              <p className="mt-1.5 text-[11px] text-sky-800/80">تظهر كأزرار في صفحة المشروع (مفيدة للدعوات والفلاتر)</p>
-            </div>
+            )}
 
 
             <div className="flex gap-2">

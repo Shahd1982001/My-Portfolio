@@ -3,6 +3,7 @@ alter table projects add column if not exists video_link text;
 alter table projects add column if not exists facebook_link text;
 alter table projects add column if not exists instagram_link text;
 alter table projects add column if not exists tiktok_link text;
+alter table projects add column if not exists snapchat_link text;
 
 -- bucket فيديوهات المشاريع (لو ما كانش)
 insert into storage.buckets (id, name, public)

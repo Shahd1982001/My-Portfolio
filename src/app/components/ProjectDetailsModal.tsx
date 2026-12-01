@@ -7,7 +7,7 @@ import { useLanguage } from "../i18n/LanguageContext";
 import { toEmbedUrl, isDirectVideoFile, platformName } from "../../lib/video";
 import { translateText } from "../../lib/translate";
 
-function SocialGlyph({ kind }: { kind: "facebook" | "instagram" | "tiktok" }) {
+function SocialGlyph({ kind }: { kind: "facebook" | "instagram" | "tiktok" | "snapchat" }) {
   if (kind === "facebook") {
     return (
       <svg viewBox="0 0 24 24" aria-hidden className="w-4 h-4 fill-current">
@@ -21,6 +21,13 @@ function SocialGlyph({ kind }: { kind: "facebook" | "instagram" | "tiktok" }) {
         <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" />
         <circle cx="12" cy="12" r="4.1" />
         <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (kind === "snapchat") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden className="w-4 h-4 fill-current">
+        <path d="M12 2.2c2.8 0 4.6 2 4.7 4.8 0 .7-.1 1.4-.1 2 .5.2 1-.1 1.6-.1.7 0 1.3.4 1.3 1 0 .9-1.4 1.2-1.6 1.9-.2.6.8 1.7 1.6 2.1.6.3 1.6.5 1.6 1 0 .8-1.4 1-2.2 1.2-.4.1-.5.4-.6.8-.1.4-.3.9-.9.9-.5 0-1.1-.2-1.9-.2-1 0-1.5.3-2.2.9-.7.6-1.3 1-2.3 1s-1.6-.4-2.3-1c-.7-.6-1.2-.9-2.2-.9-.8 0-1.4.2-1.9.2-.6 0-.8-.5-.9-.9-.1-.4-.2-.7-.6-.8C4 15.9 2.6 15.7 2.6 15c0-.5 1-.7 1.6-1 .8-.4 1.8-1.5 1.6-2.1-.2-.7-1.6-1-1.6-1.9 0-.6.6-1 1.3-1 .6 0 1.1.3 1.6.1 0-.6-.1-1.3-.1-2C7.4 4.2 9.2 2.2 12 2.2Z" />
       </svg>
     );
   }
@@ -255,6 +262,11 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
                     {project.instagramLink && (
                       <a href={project.instagramLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white px-4 py-3 text-sm font-semibold hover:opacity-95">
                         <SocialGlyph kind="instagram" /> Instagram
+                      </a>
+                    )}
+                    {project.snapchatLink && (
+                      <a href={project.snapchatLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FFFC00] text-black px-4 py-3 text-sm font-semibold hover:opacity-95">
+                        <SocialGlyph kind="snapchat" /> Snapchat
                       </a>
                     )}
                     {project.tiktokLink && (
