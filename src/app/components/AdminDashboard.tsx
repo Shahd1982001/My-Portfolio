@@ -120,7 +120,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
   };
   const startEdit = (p: Project) => {
     setEditing(p);
-    setForm({ ...p, details: { en: p.details?.en || p.details?.ar || "", ar: "" } });
+    setForm({ ...p, description: p.description || p.details?.en || "", details: { en: "", ar: "" } });
     setToolsInput((p.tools ?? []).join(", "));
   };
 
@@ -194,7 +194,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
         apkLink: form.apkLink || undefined,
         prototypeLink: form.prototypeLink || undefined,
         designFileLink: form.designFileLink || undefined,
-        details: { en: (form.details?.en || "").trim(), ar: "" },
+        details: { en: (form.description || "").trim(), ar: "" },
         gallery: form.gallery || [],
       };
       if (editing) await updateProjectRemote(editing.id, project);
@@ -319,12 +319,12 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
             <p><b>id</b> — اسم داخلي بالإنجليزي، ما يتغير بعد الحفظ (مثال: video-omar-2026).</p>
             <p><b>العنوان</b> — اللي يظهر كبير على الكرت.</p>
             <p><b>الكاتالوج</b> — أهم خانة: أي كلمة تكتبيها (فيديو / دعوات / Snap Filter) تولّي فلتر جديد في الموقع. تقدري تختاري من الموجودين.</p>
-            <p><b>الوصف</b> — سطرين يظهرو على الكرت.</p>
+            <p><b>الوصف</b> — حقل واحد بالإنجليزي: يظهر مختصر على الكرت وكامل في صفحة المشروع، ويترجم تلقائياً.</p>
             <p><b>الأدوات</b> — بفاصلة: Figma, Photoshop.</p>
             <p><b>صورة المشروع</b> — اضغطي «رفع» واختاري من الجهاز (يترفع لـ Supabase)، أو حطي مسار /images/....</p>
             <p><b>فيديو المشروع</b> — YouTube / TikTok / Instagram / Facebook / Drive، أو ارفعي ملف (حتى 50MB). يظهر مشغّل داخل صفحة المشروع؛ ولو المنصة ما تسمحش بالتضمين يظهر زر يفتحه.</p>
             <p><b>رابط Figma / الموقع</b> — أزرار تظهر في نافذة المشروع.</p>
-            <p><b>التفاصيل</b> — اكتبيها مرة وحدة بالإنجليزي؛ الموقع يترجمها تلقائياً للغة الزائر.</p>
+            
             <p className="sm:col-span-2 flex items-start gap-2 rounded-xl bg-emerald-50 border border-emerald-100 p-2.5 text-emerald-800">
               <Smartphone className="w-4 h-4 mt-0.5 shrink-0" />
               <span>يخدم من التليفون 100%: افتحي نفس الرابط وزيدي <code>#admin</code>، وكل شي يتحفظ في السحابة مباشرة.</span>
@@ -423,7 +423,18 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
               </div>
             </div>
 
-            <textarea value={form.description || ""} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="وصف قصير يظهر في الكرت" rows={2} className={input} />
+            <div>
+              <textarea
+                value={form.description || ""}
+                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                placeholder="الوصف — بالإنجليزي. يظهر مختصر على الكرت وكامل في صفحة المشروع"
+                rows={4}
+                className={`${input} w-full`}
+              />
+              <p className="mt-1 text-[11px] text-slate-400">
+                ✨ حقل واحد بس — الموقع يترجمه تلقائياً حسب لغة الزائر
+              </p>
+            </div>
             <input value={toolsInput} onChange={(e) => setToolsInput(e.target.value)} placeholder="الأدوات بفاصلة: Figma, Photoshop" className={input} />
 
             <div className="rounded-xl border border-dashed border-purple-200 bg-purple-50/40 p-3">
@@ -454,18 +465,6 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
               </p>
             </div>
 
-            <div>
-              <textarea
-                value={form.details?.en || ""}
-                onChange={(e) => setForm({ ...form, details: { en: e.target.value, ar: "" } })}
-                placeholder="التفاصيل — اكتبي بالإنجليزي، والموقع يترجمها تلقائياً"
-                rows={4}
-                className={`${input} w-full`}
-              />
-              <p className="mt-1 text-[11px] text-slate-400">
-                ✨ لغة وحدة بس: الموقع يترجمها تلقائياً حسب لغة الزائر (عربي، فرنسي، روسي…)
-              </p>
-            </div>
 
             <div className="flex gap-2">
               <button onClick={handleSave} disabled={busy} className="flex-1 rounded-full bg-slate-900 text-white py-2.5 text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60">
