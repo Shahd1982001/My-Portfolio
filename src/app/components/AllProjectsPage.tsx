@@ -52,7 +52,7 @@ export function AllProjectsPage({ onBack }: AllProjectsPageProps) {
             <Sparkles className="w-4 h-4" /> {t.projects.allLabel}
           </span>
           <h1 className="mt-3 text-3xl sm:text-5xl font-light tracking-tight text-slate-900">
-            {t.projects.allTitle} <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.projects.allAccent}</span>
+            {t.projects.allTitle} <span className="grad-text bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.projects.allAccent}</span>
           </h1>
           <p className="mt-3 text-sm sm:text-[15px] leading-7 text-slate-600">{t.projects.allDesc}</p>
         </div>

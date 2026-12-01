@@ -75,7 +75,7 @@ export function Skills() {
             <Sparkles className="w-3.5 h-3.5" /> {t.skills.label}
           </span>
           <h2 className="mt-3 text-3xl sm:text-4xl font-light tracking-tight text-slate-900">
-            {t.skills.title} <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.skills.titleAccent}</span>
+            {t.skills.title} <span className="grad-text bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.skills.titleAccent}</span>
           </h2>
           <p className="mt-3 text-sm leading-6 text-slate-600">{t.skills.desc}</p>
         </div>

@@ -55,7 +55,7 @@ export function AITools() {
             <Cpu className="w-3.5 h-3.5" /> {t.aiTools.label}
           </span>
           <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-slate-900">
-            {t.aiTools.title} <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.aiTools.titleAccent}</span>
+            {t.aiTools.title} <span className="grad-text bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.aiTools.titleAccent}</span>
           </h2>
           <p className="text-sm sm:text-[15px] leading-7 text-slate-600">{t.aiTools.desc}</p>
         </motion.div>

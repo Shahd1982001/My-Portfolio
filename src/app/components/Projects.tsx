@@ -34,7 +34,7 @@ export function Projects({ onViewMore }: ProjectsProps) {
             <Sparkles className="w-4 h-4" /> {t.projects.label}
           </span>
           <h2 id="projects-title" className="text-3xl sm:text-5xl font-light tracking-tight text-slate-900">
-            {t.projects.title} <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.projects.titleAccent}</span>
+            {t.projects.title} <span className="grad-text bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.projects.titleAccent}</span>
           </h2>
           <p className="text-sm sm:text-[15px] leading-7 text-slate-600">{t.projects.desc}</p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">

@@ -63,7 +63,7 @@ export function Hero({ onViewWork }: HeroProps) {
             <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-[50px] font-bold leading-[0.95] tracking-tight text-slate-900">
               <span className="block font-light text-slate-500 text-2xl sm:text-3xl mb-2">{t.hero.hello}</span>
               <span className="block">{t.hero.name}</span>
-              <span className="block mt-2 bg-gradient-to-r from-purple-600 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent text-[26px] sm:text-[30px] leading-tight">
+              <span className="grad-text block mt-2 bg-gradient-to-r from-purple-600 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent text-[26px] sm:text-[30px] leading-tight">
                 {t.hero.line1}
               </span>
               <span className="block font-light italic text-purple-400 text-[24px] sm:text-[28px]">{t.hero.line2}</span>
