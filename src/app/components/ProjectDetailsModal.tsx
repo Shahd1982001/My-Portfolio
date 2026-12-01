@@ -7,6 +7,30 @@ import { useLanguage } from "../i18n/LanguageContext";
 import { toEmbedUrl, isDirectVideoFile, platformName } from "../../lib/video";
 import { translateText } from "../../lib/translate";
 
+function SocialGlyph({ kind }: { kind: "facebook" | "instagram" | "tiktok" }) {
+  if (kind === "facebook") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden className="w-4 h-4 fill-current">
+        <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12Z" />
+      </svg>
+    );
+  }
+  if (kind === "instagram") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+        <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" />
+        <circle cx="12" cy="12" r="4.1" />
+        <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="w-4 h-4 fill-current">
+      <path d="M16.5 3c.3 2.1 1.6 3.5 3.7 3.7v2.6c-1.4 0-2.7-.4-3.8-1.2v6.2c0 3.4-2.5 5.7-5.6 5.7S5 17.7 5 14.7c0-2.9 2.2-5.2 5.2-5.2.3 0 .6 0 .9.1v2.7c-.3-.1-.6-.2-.9-.2-1.5 0-2.6 1.1-2.6 2.6 0 1.5 1.1 2.7 2.6 2.7s2.7-1.1 2.7-2.7V3h2.6Z" />
+    </svg>
+  );
+}
+
 interface Props {
   isOpen: boolean;
   project: Project;
@@ -217,6 +241,21 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
                     {project.prototypeLink && (
                       <a href={project.prototypeLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-purple-600 text-white px-4 py-3 text-sm font-semibold hover:bg-purple-700">
                         <Sparkles className="w-4 h-4" /> {t.modal.livePreview}
+                      </a>
+                    )}
+                    {project.facebookLink && (
+                      <a href={project.facebookLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1877F2] text-white px-4 py-3 text-sm font-semibold hover:opacity-95">
+                        <SocialGlyph kind="facebook" /> Facebook
+                      </a>
+                    )}
+                    {project.instagramLink && (
+                      <a href={project.instagramLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white px-4 py-3 text-sm font-semibold hover:opacity-95">
+                        <SocialGlyph kind="instagram" /> Instagram
+                      </a>
+                    )}
+                    {project.tiktokLink && (
+                      <a href={project.tiktokLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-black text-white px-4 py-3 text-sm font-semibold hover:bg-slate-800">
+                        <SocialGlyph kind="tiktok" /> TikTok
                       </a>
                     )}
                   </div>

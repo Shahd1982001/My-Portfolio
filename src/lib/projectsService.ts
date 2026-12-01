@@ -8,8 +8,8 @@ const LS_KEY = "portfolio_projects_override";
 /** يترجم أخطاء Supabase الشائعة لرسائل عربية واضحة */
 function friendlyError(err: any): Error {
   const msg = String(err?.message || err || "");
-  if (msg.includes("video_link")) {
-    return new Error("عمود الفيديو غير موجود — شغّلي ملف add-video.sql في Supabase SQL Editor ثم أعيدي المحاولة");
+  if (msg.includes("video_link") || msg.includes("facebook_link") || msg.includes("instagram_link") || msg.includes("tiktok_link")) {
+    return new Error("أعمدة الفيديو/التواصل ناقصة في الجدول — شغّلي ملف add-social.sql في Supabase SQL Editor ثم أعيدي المحاولة");
   }
   if (msg.includes("permission denied")) {
     return new Error("صلاحيات ناقصة — شغّلي ملف fix-permissions.sql في Supabase ثم أعيدي المحاولة");
@@ -38,6 +38,9 @@ function rowToProject(row: any): Project {
     imageAlt: row.image_alt ?? undefined,
     websiteLink: row.website_link ?? undefined,
     videoLink: row.video_link ?? undefined,
+    facebookLink: row.facebook_link ?? undefined,
+    instagramLink: row.instagram_link ?? undefined,
+    tiktokLink: row.tiktok_link ?? undefined,
     appLink: row.app_link ?? undefined,
     apkLink: row.apk_link ?? undefined,
     prototypeLink: row.prototype_link ?? undefined,
@@ -59,6 +62,9 @@ function projectToRow(p: Project): any {
     image_alt: p.imageAlt ?? null,
     website_link: p.websiteLink ?? null,
     video_link: p.videoLink ?? null,
+    facebook_link: p.facebookLink ?? null,
+    instagram_link: p.instagramLink ?? null,
+    tiktok_link: p.tiktokLink ?? null,
     app_link: p.appLink ?? null,
     apk_link: p.apkLink ?? null,
     prototype_link: p.prototypeLink ?? null,

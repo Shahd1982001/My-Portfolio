@@ -190,6 +190,9 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
         imageAlt: form.imageAlt || form.title,
         websiteLink: form.websiteLink || undefined,
         videoLink: form.videoLink || undefined,
+        facebookLink: form.facebookLink || undefined,
+        instagramLink: form.instagramLink || undefined,
+        tiktokLink: form.tiktokLink || undefined,
         appLink: form.appLink || undefined,
         apkLink: form.apkLink || undefined,
         prototypeLink: form.prototypeLink || undefined,
@@ -324,6 +327,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
             <p><b>صورة المشروع</b> — اضغطي «رفع» واختاري من الجهاز (يترفع لـ Supabase)، أو حطي مسار /images/....</p>
             <p><b>فيديو المشروع</b> — YouTube / TikTok / Instagram / Facebook / Drive، أو ارفعي ملف (حتى 50MB). يظهر مشغّل داخل صفحة المشروع؛ ولو المنصة ما تسمحش بالتضمين يظهر زر يفتحه.</p>
             <p><b>رابط Figma / الموقع</b> — أزرار تظهر في نافذة المشروع.</p>
+            <p><b>روابط التواصل</b> — Facebook / Instagram / TikTok: أزرار إضافية في صفحة المشروع.</p>
             
             <p className="sm:col-span-2 flex items-start gap-2 rounded-xl bg-emerald-50 border border-emerald-100 p-2.5 text-emerald-800">
               <Smartphone className="w-4 h-4 mt-0.5 shrink-0" />
@@ -463,6 +467,16 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
               <p className="mt-1.5 text-[11px] text-fuchsia-800/80">
                 يشتغل: YouTube · TikTok · Instagram · Facebook · Drive · أو رفع ملف مباشر (حتى 50MB)
               </p>
+            </div>
+
+            <div className="rounded-xl border border-dashed border-sky-200 bg-sky-50/40 p-3">
+              <p className="text-xs font-medium text-sky-900 mb-1.5">روابط التواصل (اختياري)</p>
+              <div className="grid gap-2">
+                <input value={form.facebookLink || ""} onChange={(e) => setForm({ ...form, facebookLink: e.target.value })} placeholder="Facebook — رابط المنشور أو الصفحة" className={`${input} text-xs`} />
+                <input value={form.instagramLink || ""} onChange={(e) => setForm({ ...form, instagramLink: e.target.value })} placeholder="Instagram — رابط المنشور أو الـ reel" className={`${input} text-xs`} />
+                <input value={form.tiktokLink || ""} onChange={(e) => setForm({ ...form, tiktokLink: e.target.value })} placeholder="TikTok — رابط الفيديو" className={`${input} text-xs`} />
+              </div>
+              <p className="mt-1.5 text-[11px] text-sky-800/80">تظهر كأزرار في صفحة المشروع (مفيدة للدعوات والفلاتر)</p>
             </div>
 
 
