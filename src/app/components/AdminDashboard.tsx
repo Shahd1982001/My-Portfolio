@@ -50,6 +50,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
   const [uploading, setUploading] = useState(false);
   const [toast, setToast] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLInputElement>(null);
 
   const flash = (m: string) => {
     setToast(m);
@@ -139,6 +140,32 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
       flash("الصورة انرفعت ✓");
     } catch (err: any) {
       alert("فشل رفع الصورة: " + (err?.message || "خطأ"));
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleVideoUpload = async (file: File) => {
+    if (!isSupabaseConfigured) {
+      alert("رفع الفيديو يحتاج Supabase. توا حطي رابط يوتيوب/تيكتوك.");
+      return;
+    }
+    if (file.size > 50 * 1024 * 1024) {
+      alert("الفيديو كبير (أكثر من 50MB). الأفضل تحطيه على YouTube/TikTok وتحطي الرابط هنا.");
+      return;
+    }
+    setUploading(true);
+    try {
+      const supa = getSupabase()!;
+      const ext = file.name.split(".").pop() || "mp4";
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await supa.storage.from("project-videos").upload(path, file, { upsert: false });
+      if (error) throw error;
+      const { data } = supa.storage.from("project-videos").getPublicUrl(path);
+      setForm((f) => ({ ...f, videoLink: data.publicUrl }));
+      flash("الفيديو انرفع ✓");
+    } catch (err: any) {
+      alert("فشل رفع الفيديو: " + (err?.message || "خطأ — تأكدي أن bucket project-videos موجود (شغلي sql)"));
     } finally {
       setUploading(false);
     }
@@ -283,7 +310,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
             <p><b>الوصف</b> — سطرين يظهرو على الكرت.</p>
             <p><b>الأدوات</b> — بفاصلة: Figma, Photoshop.</p>
             <p><b>صورة المشروع</b> — اضغطي «رفع» واختاري من الجهاز (يترفع لـ Supabase)، أو حطي مسار /images/....</p>
-            <p><b>رابط فيديو</b> — YouTube أو Drive: يظهر مشغّل فيديو داخل صفحة المشروع، والغلاف يجي تلقائي.</p>
+            <p><b>فيديو المشروع</b> — YouTube / TikTok / Instagram / Facebook / Drive، أو ارفعي ملف (حتى 50MB). يظهر مشغّل داخل صفحة المشروع؛ ولو المنصة ما تسمحش بالتضمين يظهر زر يفتحه.</p>
             <p><b>رابط Figma / الموقع</b> — أزرار تظهر في نافذة المشروع.</p>
             <p><b>تفاصيل AR / EN</b> — النص الطويل داخل نافذة المشروع (عربي وإنجليزي).</p>
             <p className="sm:col-span-2 flex items-start gap-2 rounded-xl bg-emerald-50 border border-emerald-100 p-2.5 text-emerald-800">
@@ -401,9 +428,18 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
 
             <input value={form.designFileLink || ""} onChange={(e) => setForm({ ...form, designFileLink: e.target.value })} placeholder="رابط Figma (اختياري)" className={input} />
             <input value={form.websiteLink || ""} onChange={(e) => setForm({ ...form, websiteLink: e.target.value })} placeholder="رابط الموقع (اختياري)" className={input} />
-            <div>
-              <input value={form.videoLink || ""} onChange={(e) => setForm({ ...form, videoLink: e.target.value })} placeholder="رابط فيديو — YouTube / Drive / Vimeo (اختياري)" className={`${input} w-full`} />
-              <p className="mt-1 text-[11px] text-slate-400">يشتغل مع YouTube وVimeo وGoogle Drive — الغلاف يجي تلقائي من يوتيوب</p>
+            <div className="rounded-xl border border-dashed border-fuchsia-200 bg-fuchsia-50/40 p-3">
+              <p className="text-xs font-medium text-fuchsia-900 mb-1.5">فيديو المشروع (اختياري)</p>
+              <div className="flex gap-2">
+                <input value={form.videoLink || ""} onChange={(e) => setForm({ ...form, videoLink: e.target.value })} placeholder="رابط YouTube / TikTok / Instagram / Drive" className={`${input} flex-1 text-xs`} />
+                <button type="button" onClick={() => videoRef.current?.click()} disabled={uploading} className="rounded-xl bg-fuchsia-600 text-white px-3 text-xs flex items-center gap-1 disabled:opacity-60">
+                  {uploading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Upload className="w-3 h-3" />} رفع
+                </button>
+                <input ref={videoRef} type="file" accept="video/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleVideoUpload(f); e.target.value = ""; }} />
+              </div>
+              <p className="mt-1.5 text-[11px] text-fuchsia-800/80">
+                يشتغل: YouTube · TikTok · Instagram · Facebook · Drive · أو رفع ملف مباشر (حتى 50MB)
+              </p>
             </div>
 
             <textarea value={form.details?.en || ""} onChange={(e) => setForm({ ...form, details: { ...form.details, en: e.target.value } })} placeholder="تفاصيل EN" rows={2} className={input} />

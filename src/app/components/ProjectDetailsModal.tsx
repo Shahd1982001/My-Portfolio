@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Sparkles, X, ExternalLink, Figma } from "lucide-react";
+import { Sparkles, X, ExternalLink, Figma, Play } from "lucide-react";
 import { Project } from "../data/projectsData";
 import { ImageModal } from "./ImageModal";
 import { useLanguage } from "../i18n/LanguageContext";
-import { toEmbedUrl, isDirectVideoFile } from "../../lib/video";
+import { toEmbedUrl, isDirectVideoFile, platformName } from "../../lib/video";
 
 interface Props {
   isOpen: boolean;
@@ -193,6 +193,11 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
                     {project.designFileLink && (
                       <a href={project.designFileLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-white border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50">
                         <Figma className="w-4 h-4" /> {t.modal.viewFigma}
+                      </a>
+                    )}
+                    {project.videoLink && !embed && (
+                      <a href={project.videoLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white px-4 py-3 text-sm font-semibold hover:opacity-95">
+                        <Play className="w-4 h-4" /> شوف الفيديو{platformName(project.videoLink) ? ` على ${platformName(project.videoLink)}` : ""}
                       </a>
                     )}
                     {project.prototypeLink && (
