@@ -5,20 +5,21 @@ import { Hero } from "./components/Hero";
 import { About } from "./components/About";
 import { Projects } from "./components/Projects";
 import { Skills } from "./components/Skills";
+import { AITools } from "./components/AITools";
 import { Experience } from "./components/Experience";
 import { AllProjectsPage } from "./components/AllProjectsPage";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { SiteSparkles } from "./components/SiteSparkles";
 import { SplashScreen } from "./components/SplashScreen";
+import { LanguageProvider } from "./i18n/LanguageContext";
 
-export default function App() {
+function AppInner() {
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
 
   const handleSplashComplete = () => setShowSplash(false);
 
-  // Restore last view from session + deep-link via hash
   useEffect(() => {
     if (window.location.hash === "#projects") setShowAllProjects(true);
   }, []);
@@ -29,7 +30,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-white selection:bg-purple-200 selection:text-purple-900">
-      {/* Skip link target */}
       {showSplash ? <SplashScreen onComplete={handleSplashComplete} /> : null}
       <SiteSparkles />
       {!showAllProjects && <Navigation />}
@@ -59,6 +59,7 @@ export default function App() {
               <Projects onViewMore={() => setShowAllProjects(true)} />
               <Experience />
               <Skills />
+              <AITools />
               <Contact />
             </main>
           </motion.div>
@@ -67,5 +68,13 @@ export default function App() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppInner />
+    </LanguageProvider>
   );
 }

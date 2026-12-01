@@ -2,12 +2,14 @@ import { motion } from "motion/react";
 import { Sparkles, ArrowUpRight, LayoutGrid } from "lucide-react";
 import { projectsData } from "../data/projectsData";
 import { ProjectCard } from "./ProjectCard";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface ProjectsProps {
   onViewMore: () => void;
 }
 
 export function Projects({ onViewMore }: ProjectsProps) {
+  const { t } = useLanguage();
   const featured = projectsData.slice(0, 4);
 
   return (
@@ -28,17 +30,14 @@ export function Projects({ onViewMore }: ProjectsProps) {
           className="mx-auto max-w-3xl text-center space-y-4"
         >
           <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 border border-purple-100 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-purple-700 uppercase">
-            <Sparkles className="w-4 h-4" /> Portfolio
+            <Sparkles className="w-4 h-4" /> {t.projects.label}
           </span>
           <h2 id="projects-title" className="text-3xl sm:text-5xl font-light tracking-tight text-slate-900">
-            Featured <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">Projects</span>
+            {t.projects.title} <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.projects.titleAccent}</span>
           </h2>
-          <p className="text-sm sm:text-[15px] leading-7 text-slate-600">
-            مشاريع تعليمية — UI/UX وويب وجرافيك. اضغطي على أي بطاقة لقراءة الوصف عربي/إنجليزي وروابط Figma.
-            <br className="hidden sm:block" />Student practice work — tap any card for bilingual notes & Figma links. Feedback welcome!
-          </p>
+          <p className="text-sm sm:text-[15px] leading-7 text-slate-600">{t.projects.desc}</p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
-            {["UI/UX Design", "Website", "Graphic Design"].map((c) => (
+            {t.projects.categories.map((c: string) => (
               <span key={c} className="rounded-full bg-white border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600">{c}</span>
             ))}
           </div>
@@ -56,9 +55,9 @@ export function Projects({ onViewMore }: ProjectsProps) {
             onClick={onViewMore}
             className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 hover:bg-black transition"
           >
-            <LayoutGrid className="w-4 h-4" /> View all {projectsData.length} projects <ArrowUpRight className="w-4 h-4" />
+            <LayoutGrid className="w-4 h-4" /> {t.projects.viewAll} {projectsData.length} {t.projects.projectsWord} <ArrowUpRight className="w-4 h-4" />
           </button>
-          <p className="text-xs text-slate-500">or filter by category on the next page</p>
+          <p className="text-xs text-slate-500">{t.projects.filterHint}</p>
         </div>
       </div>
 

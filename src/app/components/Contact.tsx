@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Github, Linkedin, Mail, Phone, Copy, Check, ExternalLink, FileText } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 type SocialLink = {
   name: string;
@@ -11,6 +12,7 @@ type SocialLink = {
 };
 
 export function Contact() {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState<string | null>(null);
 
   const copy = async (text: string, id: string) => {
@@ -45,23 +47,21 @@ export function Contact() {
           className="max-w-3xl mx-auto text-center space-y-4"
         >
           <span className="inline-flex rounded-full bg-purple-50 border border-purple-100 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-purple-700 uppercase">
-            Contact — متواضعة ومستعدة للتعلم
+            {t.contact.label}
           </span>
           <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-slate-900">
-            تواصلي معي — <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">أرحب بملاحظاتكم</span>
+            {t.contact.title} <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.contact.titleAccent}</span>
           </h2>
-          <p className="text-sm sm:text-[15px] leading-7 text-slate-600">
-            أنا في البداية وأبحث عن تدريب أو فرصة مبتدئة. أي ملاحظة على مشاريعي تساعدني أتطور. <br/> Open to internship / junior roles & feedback — I reply within a day.
-          </p>
+          <p className="text-sm sm:text-[15px] leading-7 text-slate-600">{t.contact.desc}</p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
-            <a href="mailto:shahedal691@gmail.com?subject=Hello%20Shahd" className="inline-flex items-center gap-2 rounded-full bg-slate-900 text-white px-6 py-3 text-sm font-semibold hover:bg-black transition">
-              <Mail className="w-4 h-4" /> Email me <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+            <a href="mailto:shahedal691@gmail.com" className="inline-flex items-center gap-2 rounded-full bg-slate-900 text-white px-6 py-3 text-sm font-semibold hover:bg-black transition">
+              <Mail className="w-4 h-4" /> {t.contact.ctaEmail} <ExternalLink className="w-3.5 h-3.5 opacity-70" />
             </a>
             <a href="/Shahd-Albasha-CV.pdf" download className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
-              <FileText className="w-4 h-4" /> Download CV
+              <FileText className="w-4 h-4" /> {t.contact.ctaCV}
             </a>
             <a href="https://wa.me/218921230934" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
-              <Phone className="w-4 h-4" /> WhatsApp
+              <Phone className="w-4 h-4" /> {t.contact.ctaWhatsApp}
             </a>
           </div>
         </motion.div>
@@ -86,7 +86,7 @@ export function Contact() {
                   <s.icon className="w-5 h-5" />
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs text-slate-500 group-hover:text-purple-700">
-                  Open <ExternalLink className="w-3 h-3" />
+                  {t.contact.open} <ExternalLink className="w-3 h-3" />
                 </span>
               </div>
               <h3 className="mt-4 text-[15px] font-semibold text-slate-900">{s.name}</h3>
@@ -103,7 +103,7 @@ export function Contact() {
                   className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-slate-900 text-white px-3 py-1.5 text-xs font-medium hover:bg-black transition"
                 >
                   {copied === s.name ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied === s.name ? "Copied!" : `Copy`}
+                  {copied === s.name ? t.contact.copied : t.contact.copy}
                 </button>
               )}
             </motion.a>
@@ -112,11 +112,11 @@ export function Contact() {
 
         <div className="mt-8 mx-auto max-w-5xl rounded-2xl bg-slate-900 text-white p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-sm">
-            <p className="font-semibold">طالبة تبحث عن فرصة تعلّم</p>
-            <p className="text-white/70 text-xs sm:text-sm">If you’re hiring interns/juniors, I’d love to learn with your team.</p>
+            <p className="font-semibold">{t.contact.inviteTitle}</p>
+            <p className="text-white/70 text-xs sm:text-sm">{t.contact.inviteDesc}</p>
           </div>
-          <a href="mailto:shahedal691@gmail.com?subject=Internship%20opportunity%20for%20Shahd" className="shrink-0 inline-flex items-center justify-center rounded-full bg-white text-slate-900 px-6 py-2.5 text-sm font-semibold hover:bg-slate-100 transition">
-            Invite me
+          <a href="mailto:shahedal691@gmail.com?subject=Opportunity%20for%20Shahd" className="shrink-0 inline-flex items-center justify-center rounded-full bg-white text-slate-900 px-6 py-2.5 text-sm font-semibold hover:bg-slate-100 transition">
+            {t.contact.inviteBtn}
           </a>
         </div>
       </div>

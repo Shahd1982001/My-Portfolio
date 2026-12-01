@@ -1,11 +1,13 @@
 import { motion } from "motion/react";
-import { ArrowUpRight, Sparkles, MapPin, Download, Github, Linkedin, Mail, FileText } from "lucide-react";
+import { ArrowUpRight, Sparkles, MapPin, Download, Github, Linkedin, Mail } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface HeroProps {
   onViewWork?: () => void;
 }
 
 export function Hero({ onViewWork }: HeroProps) {
+  const { t } = useLanguage();
   return (
     <section
       id="home"
@@ -24,8 +26,8 @@ export function Hero({ onViewWork }: HeroProps) {
       >
         <div className="w-full rounded-[2rem] bg-white/80 border border-white p-5 shadow-lg">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold tracking-[0.14em] text-purple-600 uppercase">Student work — Neo Wallet</p>
-            <span className="inline-flex items-center gap-1 text-xs text-slate-500 font-medium">Figma • Concept</span>
+            <p className="text-xs font-semibold tracking-[0.14em] text-purple-600 uppercase">{t.hero.featuredLabel}</p>
+            <span className="inline-flex items-center gap-1 text-xs text-slate-500 font-medium">{t.hero.featuredSub}</span>
           </div>
           <div className="mt-3 h-2 w-full bg-slate-100 rounded-full overflow-hidden">
             <div className="h-full w-[72%] bg-gradient-to-r from-purple-500 to-fuchsia-400 rounded-full" />
@@ -34,7 +36,7 @@ export function Hero({ onViewWork }: HeroProps) {
             <div className="flex-1 rounded-2xl bg-gradient-to-br from-slate-900 to-purple-700 h-20" />
             <div className="flex-1 rounded-2xl bg-gradient-to-br from-fuchsia-400 to-violet-500 h-20" />
           </div>
-          <p className="mt-3 text-xs text-slate-500">Concepts made while learning — feedback welcome</p>
+          <p className="mt-3 text-xs text-slate-500">{t.hero.featuredNote}</p>
         </div>
       </motion.div>
 
@@ -50,28 +52,23 @@ export function Hero({ onViewWork }: HeroProps) {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <span className="text-xs font-medium text-slate-700">Recent graduate — Spring 2025 • University of Tripoli</span>
-            <span className="hidden sm:inline-flex items-center gap-1 text-xs text-slate-500 ml-1"><MapPin className="w-3 h-3" /> Tripoli, Libya</span>
+            <span className="text-xs font-medium text-slate-700">{t.hero.badge}</span>
+            <span className="hidden sm:inline-flex items-center gap-1 text-xs text-slate-500 ml-1"><MapPin className="w-3 h-3" /> Tripoli</span>
           </div>
 
           <div className="space-y-3">
             <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.14em] text-purple-600 uppercase">
-              <Sparkles className="w-4 h-4" /> UI/UX enthusiast • IT Graduate
+              <Sparkles className="w-4 h-4" /> {t.hero.subtitle}
             </p>
-            <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-[52px] font-bold leading-[0.95] tracking-tight text-slate-900">
-              <span className="block font-light text-slate-500 text-2xl sm:text-3xl mb-2">Hello, I'm</span>
-              <span className="block">Shahd Albasha</span>
-              <span className="block mt-2 bg-gradient-to-r from-purple-600 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent text-[28px] sm:text-[34px] leading-tight">
-                Learning to design
+            <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-[50px] font-bold leading-[0.95] tracking-tight text-slate-900">
+              <span className="block font-light text-slate-500 text-2xl sm:text-3xl mb-2">{t.hero.hello}</span>
+              <span className="block">{t.hero.name}</span>
+              <span className="block mt-2 bg-gradient-to-r from-purple-600 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent text-[26px] sm:text-[30px] leading-tight">
+                {t.hero.line1}
               </span>
-              <span className="block font-light italic text-purple-400 text-[26px] sm:text-[32px]">simple & kind interfaces.</span>
+              <span className="block font-light italic text-purple-400 text-[24px] sm:text-[28px]">{t.hero.line2}</span>
             </h1>
-            <p className="text-[16px] leading-7 text-slate-600 max-w-[58ch]">
-              خريجة تقنية معلومات — بكالوريوس حوسبة متنقلة (جيد جداً 76.28%). أتعلّم تصميم الواجهات في Figma وأبني واجهات بسيطة بـ Flutter والويب. هذه مشاريعي التعليمية — 8 تجارب أشاركها لأتطور وأستقبل ملاحظاتكم.
-            </p>
-            <p className="text-sm leading-6 text-slate-500 max-w-[58ch]">
-              Recent IT graduate (Mobile Computing) exploring UI/UX. I make small, calm apps & websites while learning — Figma, Photoshop, Flutter, HTML/CSS/JS. Looking for internship / junior opportunities.
-            </p>
+            <p className="text-[15px] leading-7 text-slate-600 max-w-[58ch]">{t.hero.desc}</p>
           </div>
 
           <div className="flex flex-wrap gap-3 pt-1">
@@ -80,26 +77,26 @@ export function Hero({ onViewWork }: HeroProps) {
               onClick={onViewWork}
               className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 hover:bg-black transition"
             >
-              See my projects <ArrowUpRight className="w-4 h-4" />
+              {t.hero.ctaWork} <ArrowUpRight className="w-4 h-4" />
             </button>
             <a
               href="/Shahd-Albasha-CV.pdf"
               download="Shahd-Albasha-CV.pdf"
               className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 border border-slate-200 hover:bg-slate-50 transition"
             >
-              <Download className="w-4 h-4" /> Download CV
+              <Download className="w-4 h-4" /> {t.hero.ctaCV}
             </a>
             <a
-              href="mailto:shahedal691@gmail.com?subject=Hello%20Shahd%20—%20from%20your%20portfolio"
+              href="mailto:shahedal691@gmail.com"
               className="inline-flex items-center gap-2 rounded-full bg-purple-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-purple-700 transition"
             >
-              <Mail className="w-4 h-4" /> Say hello
+              <Mail className="w-4 h-4" /> {t.hero.ctaHello}
             </a>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 pt-2 text-sm">
             <a href="/Shahd-Albasha-CV.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-purple-700 underline underline-offset-4">
-              <FileText className="w-3.5 h-3.5" /> View CV (PDF) • 329KB
+              {t.hero.viewCV}
             </a>
             <span className="hidden sm:block w-px h-4 bg-slate-200" />
             <span className="inline-flex items-center gap-2 text-slate-600 text-xs">
@@ -112,7 +109,7 @@ export function Hero({ onViewWork }: HeroProps) {
           </div>
 
           <div className="flex flex-wrap gap-2 pt-1">
-            {["Figma — learning", "Photoshop", "Flutter basics", "HTML/CSS/JS", "Arabic + English (intermediate)"].map((k) => (
+            {t.hero.tools.map((k: string) => (
               <span key={k} className="rounded-full bg-purple-50 border border-purple-100 px-3 py-1 text-xs font-medium text-purple-700">{k}</span>
             ))}
           </div>
@@ -128,11 +125,7 @@ export function Hero({ onViewWork }: HeroProps) {
             <div className="grid grid-cols-3 gap-3">
               <div className="rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 h-24" />
               <div className="rounded-2xl bg-gradient-to-br from-fuchsia-500 to-purple-500 h-24" />
-              <div className="rounded-2xl bg-slate-900 h-24 grid place-items-center text-white text-xs font-semibold text-center leading-tight p-2">8 learning projects</div>
-            </div>
-            <div className="mt-3 flex items-center justify-between text-xs text-slate-600">
-              <span>Concepts from my studies — open to feedback</span>
-              <span className="font-medium text-purple-700">↓</span>
+              <div className="rounded-2xl bg-slate-900 h-24 grid place-items-center text-white text-xs font-semibold text-center p-2">8 projects</div>
             </div>
           </div>
         </motion.div>

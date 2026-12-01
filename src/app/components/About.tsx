@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
-import { GraduationCap, Palette, Code2, ArrowUpRight, MapPin, Languages, Award, BookOpen } from "lucide-react";
+import { GraduationCap, Palette, Code2, ArrowUpRight, MapPin, Languages, Award } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export function About() {
+  const { t } = useLanguage();
   return (
     <section id="about" className="py-16 sm:py-24 px-6 sm:px-8 bg-white relative overflow-hidden">
       <div aria-hidden className="absolute top-10 left-10 w-64 h-64 bg-purple-100/40 rounded-full blur-3xl" />
@@ -17,14 +19,12 @@ export function About() {
             className="space-y-4"
           >
             <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 border border-purple-100 px-4 py-1.5 text-xs font-semibold tracking-[0.16em] text-purple-700 uppercase">
-              About Me
+              {t.about.label}
             </span>
             <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-slate-900">
-              خريجة جديدة — <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">أتعلّم كل يوم</span>
+              {t.about.title} <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.about.titleAccent}</span>
             </h2>
-            <p className="text-[15px] leading-7 text-slate-600">
-              I'm <span className="font-semibold text-slate-900">Shahd Abdalhakeem Albasha</span> — Bachelor in Information Technology, major <span className="font-medium">Mobile Computing</span>, University of Tripoli, Spring 2025 — <span className="font-semibold">Very Good (76.28%)</span>. I enjoy making interfaces that feel calm and easy, and I'm still at the beginning — learning step by step.
-            </p>
+            <p className="text-[15px] leading-7 text-slate-600" dangerouslySetInnerHTML={{ __html: t.about.desc }} />
           </motion.div>
         </div>
 
@@ -37,45 +37,40 @@ export function About() {
             className="rounded-[2rem] bg-gradient-to-br from-purple-50 to-lavender-50 border border-purple-100 p-6 sm:p-8"
           >
             <div className="flex flex-wrap gap-2 mb-5">
-              {[
-                { icon: GraduationCap, label: "BSc IT — Mobile Computing, 2025" },
-                { icon: Award, label: "Very Good 76.28%" },
-                { icon: MapPin, label: "Tripoli, Libya" },
-                { icon: Languages, label: "Arabic • English (intermediate)" },
-              ].map(({ icon: Icon, label }) => (
-                <span key={label} className="inline-flex items-center gap-1.5 rounded-full bg-white border border-purple-100 px-3 py-1.5 text-xs font-medium text-slate-700">
-                  <Icon className="w-3.5 h-3.5 text-purple-600" /> {label}
-                </span>
-              ))}
+              {t.about.badges.map((label: string, idx: number) => {
+                const Icons = [GraduationCap, Award, MapPin, Languages];
+                const Icon = Icons[idx % Icons.length];
+                return (
+                  <span key={label} className="inline-flex items-center gap-1.5 rounded-full bg-white border border-purple-100 px-3 py-1.5 text-xs font-medium text-slate-700">
+                    <Icon className="w-3.5 h-3.5 text-purple-600" /> {label}
+                  </span>
+                );
+              })}
             </div>
 
-            <p className="text-[14px] leading-7 text-slate-700">
-              ما بدأت كخبيرة — بدأت كطالبة تحب التجربة. تعلمت C و Java والتصميم الرقمي، ثم Figma و UI/UX و Flutter، وأخيراً تطوير الويب. كل مشروع هنا هو تمرين تعلّمت منه شي جديد: كيف أبسّط الخطوات، كيف أكتب وصف واضح بالعربي والإنجليزي، وكيف أستقبل الملاحظات بتواضع.
-            </p>
-            <p className="mt-3 text-[14px] leading-7 text-slate-600">
-              I’m not an expert yet — I’m a curious beginner who loves to practice. I try to keep things simple, accessible, and honest. If you see something to improve, I’d love to hear it.
-            </p>
+            <p className="text-[14px] leading-7 text-slate-700">{t.about.p1}</p>
+            <p className="mt-3 text-[14px] leading-7 text-slate-600">{t.about.p2}</p>
 
             <div className="mt-6 grid sm:grid-cols-3 gap-3">
-              {[
-                { icon: Palette, title: "Design — learning", desc: "Figma, Photoshop, Illustrator" },
-                { icon: Code2, title: "Build — basics", desc: "Flutter, HTML/CSS/JS, MongoDB" },
-                { icon: BookOpen, title: "Mindset", desc: "Fast learner, open to feedback" },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="rounded-2xl bg-white border border-purple-100 p-4">
-                  <Icon className="w-5 h-5 text-purple-600" />
-                  <p className="mt-2 text-sm font-semibold text-slate-900">{title}</p>
-                  <p className="text-xs leading-5 text-slate-600 mt-1">{desc}</p>
-                </div>
-              ))}
+              {t.about.cards.map((card: any) => {
+                const icons = [Palette, Code2, Award];
+                const Icon = icons[t.about.cards.indexOf(card) % icons.length];
+                return (
+                  <div key={card.title} className="rounded-2xl bg-white border border-purple-100 p-4">
+                    <Icon className="w-5 h-5 text-purple-600" />
+                    <p className="mt-2 text-sm font-semibold text-slate-900">{card.title}</p>
+                    <p className="text-xs leading-5 text-slate-600 mt-1">{card.desc}</p>
+                  </div>
+                );
+              })}
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-slate-900 text-white px-5 py-2.5 text-sm font-semibold hover:bg-black transition">
-                See learning projects <ArrowUpRight className="w-4 h-4" />
+                {t.about.ctaProjects} <ArrowUpRight className="w-4 h-4" />
               </a>
               <a href="/Shahd-Albasha-CV.pdf" download className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
-                Download CV
+                {t.about.ctaCV}
               </a>
             </div>
           </motion.div>
@@ -88,13 +83,9 @@ export function About() {
             className="grid gap-4"
           >
             <div className="rounded-[2rem] bg-slate-900 text-white p-6 sm:p-7">
-              <p className="text-sm text-white/70">At a glance — honest</p>
+              <p className="text-sm text-white/70">{t.about.glance}</p>
               <div className="mt-3 grid grid-cols-3 divide-x divide-white/10">
-                {[
-                  { k: "2025", v: "Graduated" },
-                  { k: "8", v: "Practice projects" },
-                  { k: "2", v: "Languages" },
-                ].map((s) => (
+                {t.about.glanceItems.map((s: any) => (
                   <div key={s.v} className="px-3 first:pl-0">
                     <p className="text-xl font-bold">{s.k}</p>
                     <p className="text-xs text-white/60">{s.v}</p>
@@ -102,21 +93,21 @@ export function About() {
                 ))}
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
-                {["Figma 2024", "UI/UX 2024", "Flutter 2023", "Photoshop 2025", "Web 2026 (learning)"].map((t) => (
-                  <span key={t} className="rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-medium">{t}</span>
+                {t.about.stack.map((tag: string) => (
+                  <span key={tag} className="rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-medium">{tag}</span>
                 ))}
               </div>
-              <p className="mt-4 text-xs text-white/50">I’m at the start of my journey — these are student concepts to show how I think & learn.</p>
+              <p className="mt-4 text-xs text-white/50">{t.about.stackNote}</p>
             </div>
 
             <div className="rounded-[2rem] bg-white border border-purple-100 p-6">
-              <p className="text-sm font-semibold text-slate-900">What I care about</p>
+              <p className="text-sm font-semibold text-slate-900">{t.about.valuesTitle}</p>
               <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
-                <li className="flex gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0" /> البساطة قبل الزخرفة</li>
-                <li className="flex gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0" /> كتابة واضحة عربي/إنجليزي</li>
-                <li className="flex gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0" /> أتعلّم من الملاحظات بسرعة</li>
+                {t.about.values.map((v: string) => (
+                  <li key={v} className="flex gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0" /> {v}</li>
+                ))}
               </ul>
-              <p className="mt-3 text-xs text-slate-500">Open to internship / junior UI/UX or frontend role — I learn fast and work kindly.</p>
+              <p className="mt-3 text-xs text-slate-500">{t.about.hiring}</p>
             </div>
           </motion.div>
         </div>

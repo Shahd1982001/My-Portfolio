@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Sparkles, X, ExternalLink, Figma } from "lucide-react";
 import { Project } from "../data/projectsData";
 import { ImageModal } from "./ImageModal";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface Props {
   isOpen: boolean;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
+  const { t, lang } = useLanguage();
   const gallery = project.gallery ?? [];
   const main = project.imageSrc ?? gallery[0] ?? "";
   const all = Array.from(new Set([main, ...gallery].filter(Boolean)));
@@ -50,7 +52,7 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
   };
 
   const hasPreview = Boolean(main);
-  const isUiUx = project.category.toLowerCase().includes("ui/ux");
+  const detailLang = lang === "ar" && project.details?.ar ? project.details.ar : project.details?.en;
 
   return (
     <AnimatePresence>
@@ -81,7 +83,6 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
               onClick={(e) => e.stopPropagation()}
               className={`relative w-full bg-white border border-slate-200 shadow-2xl ${isMobile ? "max-w-[96%] rounded-[1.5rem] max-h-[92vh] overflow-y-auto" : "max-w-5xl rounded-[2rem] overflow-hidden max-h-[88vh] flex flex-col"}`}
             >
-              {/* header */}
               <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-white/90 backdrop-blur border-b border-slate-100 px-4 sm:px-6 py-3">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
@@ -98,7 +99,6 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
               </div>
 
               <div className={`grid ${isMobile ? "grid-cols-1" : "lg:grid-cols-[1.15fr_0.95fr]"} gap-0 overflow-y-auto`}>
-                {/* Media */}
                 <div className="bg-slate-50">
                   {hasPreview ? (
                     <div className="p-3 sm:p-4">
@@ -113,7 +113,7 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
                           loading="lazy"
                           className="w-full max-h-[340px] object-cover group-hover:scale-[1.02] transition duration-300"
                         />
-                        <span className="absolute bottom-3 right-3 rounded-full bg-slate-900 text-white text-xs px-3 py-1.5 opacity-90">Click to enlarge</span>
+                        <span className="absolute bottom-3 right-3 rounded-full bg-slate-900 text-white text-xs px-3 py-1.5 opacity-90">{t.modal.copyThis}</span>
                       </button>
 
                       {thumbs.length > 0 && (
@@ -131,25 +131,22 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
                         </div>
                       )}
 
-                      {isUiUx && (
-                        <p className="mt-3 rounded-xl bg-white border border-purple-100 p-3 text-xs leading-5 text-slate-600">
-                          Quick preview — use <span className="font-semibold">Live Preview / Figma</span> for full flows. <span dir="rtl" className="block text-right mt-1">معاينة سريعة — استخدم روابط Figma لعرض الشاشات كاملة.</span>
-                        </p>
-                      )}
+                      <p className="mt-3 rounded-xl bg-white border border-purple-100 p-3 text-xs leading-5 text-slate-600">
+                        {t.modal.quickPreview}
+                      </p>
                     </div>
                   ) : (
                     <div className="p-8 text-center text-sm text-slate-500">Preview coming soon — check Figma links.</div>
                   )}
                 </div>
 
-                {/* Content */}
                 <div className="p-4 sm:p-6 space-y-4">
                   <div>
                     <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">{project.title}</h2>
                     {project.tools?.length ? (
                       <div className="mt-2 flex flex-wrap gap-1.5">
-                        {project.tools.map((t) => (
-                          <span key={t} className="rounded-full bg-slate-900 text-white px-2.5 py-1 text-xs font-medium">{t}</span>
+                        {project.tools.map((tool) => (
+                          <span key={tool} className="rounded-full bg-slate-900 text-white px-2.5 py-1 text-xs font-medium">{tool}</span>
                         ))}
                       </div>
                     ) : null}
@@ -159,38 +156,32 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
                     <p className="text-sm leading-6 text-slate-700">{project.description}</p>
                   </div>
 
-                  {project.details?.en && (
+                  {detailLang && (
                     <div className="rounded-2xl bg-white border border-slate-200 p-4">
-                      <h3 className="text-xs font-semibold tracking-[0.14em] text-slate-500 uppercase">English summary</h3>
-                      <p className="mt-2 text-sm leading-6 text-slate-700">{project.details.en}</p>
-                    </div>
-                  )}
-                  {project.details?.ar && (
-                    <div className="rounded-2xl bg-white border border-slate-200 p-4">
-                      <h3 className="text-xs font-semibold tracking-[0.14em] text-slate-500 uppercase">الشرح بالعربية</h3>
-                      <p dir="rtl" className="mt-2 text-sm leading-6 text-slate-700">{project.details.ar}</p>
+                      <h3 className="text-xs font-semibold tracking-[0.14em] text-slate-500 uppercase">{t.modal.category}</h3>
+                      <p className="mt-2 text-sm leading-6 text-slate-700" dir={lang === "ar" ? "rtl" : "ltr"}>{detailLang}</p>
                     </div>
                   )}
 
                   <div className="grid gap-2 sm:grid-cols-2">
                     {project.websiteLink && (
                       <a href={project.websiteLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 text-white px-4 py-3 text-sm font-semibold hover:bg-black">
-                        <ExternalLink className="w-4 h-4" /> Visit website
+                        <ExternalLink className="w-4 h-4" /> {t.modal.visitWebsite}
                       </a>
                     )}
                     {project.designFileLink && (
                       <a href={project.designFileLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-white border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50">
-                        <Figma className="w-4 h-4" /> View Figma file
+                        <Figma className="w-4 h-4" /> {t.modal.viewFigma}
                       </a>
                     )}
                     {project.prototypeLink && (
                       <a href={project.prototypeLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-purple-600 text-white px-4 py-3 text-sm font-semibold hover:bg-purple-700">
-                        <Sparkles className="w-4 h-4" /> Live preview
+                        <Sparkles className="w-4 h-4" /> {t.modal.livePreview}
                       </a>
                     )}
                   </div>
 
-                  <p className="text-center text-xs text-slate-400">Click outside or press Esc to close • اضغط خارج النافذة للإغلاق</p>
+                  <p className="text-center text-xs text-slate-400">{t.modal.closeHint}</p>
                 </div>
               </div>
             </div>

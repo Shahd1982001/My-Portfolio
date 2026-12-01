@@ -2,17 +2,18 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { siteSparkles } from "./SiteSparkles";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface SplashScreenProps {
   onComplete: () => void;
 }
 
 export function SplashScreen({ onComplete }: SplashScreenProps) {
+  const { t } = useLanguage();
   const [isExiting, setIsExiting] = useState(false);
   useEffect(() => {
     const exitTimer = window.setTimeout(() => setIsExiting(true), 4300);
     const completeTimer = window.setTimeout(onComplete, 5000);
-
     return () => {
       window.clearTimeout(exitTimer);
       window.clearTimeout(completeTimer);
@@ -41,11 +42,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           <motion.div
             key={`${sparkle.position}-${index}`}
             animate={sparkle.animated ? { rotate: sparkle.rotation, y: [0, -8, 0] } : undefined}
-            transition={
-              sparkle.animated
-                ? { duration: sparkle.duration, repeat: Infinity, ease: "linear" }
-                : undefined
-            }
+            transition={sparkle.animated ? { duration: sparkle.duration, repeat: Infinity, ease: "linear" } : undefined}
             className={`absolute ${sparkle.position} ${sparkle.color} opacity-60`}
           >
             <Sparkles style={{ width: sparkle.size, height: sparkle.size }} />
@@ -63,12 +60,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
               className="absolute inset-0 h-full w-full"
               initial={{ opacity: 0, x: -80 }}
               animate={{ opacity: [0, 0.8, 0], x: [80, 0, -80] }}
-              transition={{
-                duration: 2.4 + line * 0.35,
-                delay: line * 0.2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+              transition={{ duration: 2.4 + line * 0.35, delay: line * 0.2, repeat: Infinity, ease: "easeInOut" }}
             >
               <path
                 d={`M-20 ${75 + line * 18} C180 ${10 + line * 12}, 290 ${145 - line * 10}, 470 ${75 + line * 4} S720 ${15 + line * 20}, 920 ${80 - line * 7}`}
@@ -88,11 +80,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           transition={{ duration: 2.15, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10"
         >
-          <motion.div
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-            className="relative"
-          >
+          <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }} className="relative">
             <motion.div
               animate={{ rotate: [-3, 3, -3] }}
               transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
@@ -101,24 +89,12 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
               <div className="absolute -top-3 left-1/2 h-4 w-1 -translate-x-1/2 rounded-full bg-purple-400" />
               <div className="absolute -top-5 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-fuchsia-400 shadow-[0_0_12px_#e879f9]" />
               <div className="absolute left-1/2 top-7 flex h-8 w-14 -translate-x-1/2 items-center justify-center gap-2 rounded-xl bg-purple-950">
-                <motion.span
-                  animate={{ opacity: [1, 0.45, 1] }}
-                  transition={{ duration: 1.4, repeat: Infinity }}
-                  className="h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_8px_#67e8f9]"
-                />
-                <motion.span
-                  animate={{ opacity: [0.45, 1, 0.45] }}
-                  transition={{ duration: 1.4, repeat: Infinity }}
-                  className="h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_8px_#67e8f9]"
-                />
+                <motion.span animate={{ opacity: [1, 0.45, 1] }} transition={{ duration: 1.4, repeat: Infinity }} className="h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_8px_#67e8f9]" />
+                <motion.span animate={{ opacity: [0.45, 1, 0.45] }} transition={{ duration: 1.4, repeat: Infinity }} className="h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_8px_#67e8f9]" />
               </div>
               <div className="absolute -bottom-3 left-4 h-5 w-1.5 rounded-full bg-purple-400" />
               <div className="absolute -bottom-3 right-4 h-5 w-1.5 rounded-full bg-purple-400" />
-              <motion.div
-                animate={{ rotate: [-15, 15, -15] }}
-                transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -right-5 bottom-5 h-2 w-7 origin-left rounded-full bg-purple-400"
-              />
+              <motion.div animate={{ rotate: [-15, 15, -15] }} transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }} className="absolute -right-5 bottom-5 h-2 w-7 origin-left rounded-full bg-purple-400" />
             </motion.div>
             <div className="absolute -bottom-8 left-1/2 h-3 w-32 -translate-x-1/2 rounded-full bg-purple-400/20 blur-md" />
           </motion.div>
@@ -130,12 +106,8 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           transition={{ delay: 2.25, duration: 0.8 }}
           className="relative z-10 mt-12"
         >
-          <p className="text-sm font-medium uppercase tracking-[0.35em] text-purple-500">
-            Welcome to my portfolio
-          </p>
-          <h1 className="mt-3 text-3xl font-light text-purple-950 sm:text-5xl">
-            مرحبًا بكم
-          </h1>
+          <p className="text-sm font-medium uppercase tracking-[0.35em] text-purple-500">{t.splash.welcome}</p>
+          <h1 className="mt-3 text-3xl font-light text-purple-950 sm:text-5xl">{t.splash.hello}</h1>
           <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-gradient-to-r from-purple-400 to-fuchsia-400" />
         </motion.div>
       </div>
@@ -145,7 +117,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
         onClick={finishSplash}
         className="absolute bottom-8 right-6 rounded-full border border-purple-200/80 bg-white/60 px-4 py-2 text-xs font-medium text-purple-700 backdrop-blur-sm transition hover:bg-white sm:right-10"
       >
-        Skip
+        {t.splash.skip}
       </button>
     </motion.div>
   );

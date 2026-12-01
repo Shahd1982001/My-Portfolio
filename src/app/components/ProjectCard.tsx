@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { ArrowUpRight, Image as ImageIcon, ExternalLink } from "lucide-react";
 import { Project } from "../data/projectsData";
 import { ProjectDetailsModal } from "./ProjectDetailsModal";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface ProjectCardProps {
   project: Project;
@@ -12,6 +13,7 @@ interface ProjectCardProps {
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const [open, setOpen] = useState(false);
   const cover = project.imageSrc ?? project.gallery?.[0];
+  const { t } = useLanguage();
 
   return (
     <>
@@ -29,7 +31,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         aria-label={`Open details for ${project.title}`}
         className="group relative overflow-hidden rounded-[2rem] bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:border-purple-200 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
       >
-        {/* top accent */}
         <div className={`h-1.5 w-full bg-gradient-to-r ${project.gradient} opacity-90`} />
 
         {cover ? (
@@ -62,7 +63,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </h3>
             {(project.websiteLink || project.designFileLink) && (
               <span className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-                <ExternalLink className="w-3.5 h-3.5" /> Details
+                <ExternalLink className="w-3.5 h-3.5" /> {t.projectCard.details}
               </span>
             )}
           </div>
@@ -71,12 +72,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
           {project.tools?.length ? (
             <div className="mt-4 flex flex-wrap gap-1.5">
-              {project.tools.map((t) => (
-                <span
-                  key={t}
-                  className="inline-flex items-center rounded-full bg-slate-900 text-white px-2.5 py-1 text-xs font-medium"
-                >
-                  {t}
+              {project.tools.map((tool) => (
+                <span key={tool} className="inline-flex items-center rounded-full bg-slate-900 text-white px-2.5 py-1 text-xs font-medium">
+                  {tool}
                 </span>
               ))}
             </div>
@@ -84,7 +82,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
           <div className="mt-5 flex items-center justify-between">
             <span className="text-xs font-semibold text-purple-700 group-hover:underline underline-offset-4">
-              View case study →
+              {t.projectCard.viewCase}
             </span>
             <span className="h-1 w-12 bg-gradient-to-r from-purple-500 to-transparent rounded-full group-hover:w-16 transition-all" />
           </div>
