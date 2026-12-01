@@ -6,6 +6,8 @@ import {
   updateProjectRemote,
   deleteProjectRemote,
   resetLocal,
+  getBackendStatus,
+  seedDefaults,
 } from "../../lib/projectsService";
 import {
   backendMode,
@@ -39,6 +41,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
   const [busy, setBusy] = useState(false);
 
   const [projects, setProjects] = useState<Project[]>([]);
+  const [dbCount, setDbCount] = useState<number | null>(null);
   const [editing, setEditing] = useState<Project | null>(null);
   const [form, setForm] = useState<Partial<Project>>(emptyForm);
   const [toolsInput, setToolsInput] = useState("");
@@ -61,10 +64,28 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
     })();
   }, []);
 
-  const load = async () => setProjects(await getProjects());
+  const load = async () => {
+    setProjects(await getProjects());
+    const st = await getBackendStatus();
+    setDbCount(st.configured ? st.dbCount : null);
+  };
   useEffect(() => {
     if (authed) load();
   }, [authed]);
+
+  const handleSeed = async () => {
+    if (!confirm(`تستوردي المشاريع الأصلية (${projects.length}) إلى Supabase؟ الموجود بنفس id يتحدث، والباقي يبقى.`)) return;
+    setBusy(true);
+    try {
+      const n = await seedDefaults();
+      await load();
+      flash(`انستوردت ${n} مشاريع ✓`);
+    } catch (err: any) {
+      alert("فشل الاستيراد: " + (err?.message || "خطأ"));
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const categories = [...new Set(projects.map((p) => p.category))].sort();
 
@@ -247,6 +268,17 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
       )}
 
       <div className="max-w-6xl mx-auto p-4 sm:p-6 grid lg:grid-cols-[1.1fr_0.9fr] gap-6">
+        {isSupabaseConfigured && dbCount === 0 && (
+          <div className="lg:col-span-2 rounded-2xl border border-amber-200 bg-amber-50 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-amber-900">قاعدة البيانات فاضية — المشاريع الـ{projects.length} للي تشوفيها من الكود (احتياطي)</p>
+              <p className="text-xs text-amber-700 mt-0.5">ضغطي «استيراد» باش تنسخيها لـ Supabase مرة وحدة، وبعدها كل شي يتحكم فيه من هنا.</p>
+            </div>
+            <button onClick={handleSeed} disabled={busy} className="rounded-full bg-amber-600 text-white px-4 py-2 text-sm font-semibold disabled:opacity-60">
+              استيراد {projects.length} مشاريع → Supabase
+            </button>
+          </div>
+        )}
         {/* قائمة المشاريع */}
         <div>
           <div className="flex items-center justify-between mb-4">
@@ -291,6 +323,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
           </div>
 
           <div className="mt-4 flex flex-wrap gap-3">
+            <button onClick={handleSeed} disabled={busy} className="text-xs underline text-purple-600 disabled:opacity-50">استيراد المشاريع الأصلية إلى Supabase</button>
             <button onClick={() => { if (confirm("ترجعي للبيانات الأصلية؟")) { resetLocal(); load(); } }} className="text-xs underline text-slate-500">إعادة للأصلي (محلي فقط)</button>
             <a href="/supabase-schema.sql" target="_blank" rel="noreferrer" className="text-xs underline text-purple-600 flex items-center gap-1"><Database className="w-3 h-3" /> ملف SQL</a>
           </div>

@@ -58,6 +58,15 @@ function setLocal(projects: Project[]) {
   localStorage.setItem(LS_KEY, JSON.stringify(projects));
 }
 
+/** حالة الباك اند: هل مربوط؟ وكم مشروع في الجدول فعلياً؟ */
+export async function getBackendStatus(): Promise<{ configured: boolean; dbCount: number; error?: string }> {
+  if (!isSupabaseConfigured) return { configured: false, dbCount: 0 };
+  const supa = getSupabase()!;
+  const { count, error } = await supa.from("projects").select("id", { count: "exact", head: true });
+  if (error) return { configured: true, dbCount: 0, error: error.message };
+  return { configured: true, dbCount: count ?? 0 };
+}
+
 export async function getProjects(): Promise<Project[]> {
   if (!isSupabaseConfigured) return getLocal();
   const supa = getSupabase()!;
@@ -66,8 +75,26 @@ export async function getProjects(): Promise<Project[]> {
     console.warn("Supabase fetch failed, fallback local:", error.message);
     return getLocal();
   }
-  if (!data || data.length === 0) return getLocal(); // أول مرة — نعرض fallback
+  if (!data || data.length === 0) return getLocal(); // الجدول لسه فاضي — نعرض المشاريع الأصلية
   return data.map(rowToProject);
+}
+
+/**
+ * يستورد المشاريع الأصلية (من الكود) إلى Supabase بضغطة واحدة.
+ * idempotent: upsert على الـ id — تكرار الضغط ما يضاعف شي.
+ */
+export async function seedDefaults(): Promise<number> {
+  if (!isSupabaseConfigured) throw new Error("Supabase غير مربوط");
+  const supa = getSupabase()!;
+  const now = Date.now();
+  const rows = fallbackData.map((p, i) => ({
+    ...projectToRow(p),
+    // نرتبهم حسب ترتيبهم الأصلي (الأول = الأحدث)
+    created_at: new Date(now - i * 60_000).toISOString(),
+  }));
+  const { error } = await supa.from("projects").upsert(rows, { onConflict: "id" });
+  if (error) throw error;
+  return rows.length;
 }
 
 export async function createProjectRemote(p: Project): Promise<void> {
