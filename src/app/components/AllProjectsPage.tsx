@@ -1,98 +1,124 @@
-import { useState } from "react";
-import { motion } from "motion/react";
-import { ArrowLeft, Sparkles } from "lucide-react";
-import { projectsData, Project } from "../data/projectsData";
+import { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { ArrowLeft, Sparkles, Search, LayoutGrid } from "lucide-react";
+import { Project } from "../data/projectsData";
 import { ProjectCard } from "./ProjectCard";
+import { useLanguage } from "../i18n/LanguageContext";
+import { useProjects } from "../hooks/useProjects";
 
 interface AllProjectsPageProps {
   onBack: () => void;
 }
 
-const groupProjectsByCategory = (projects: Project[]) => {
-  return projects.reduce<Record<string, Project[]>>((groups, project) => {
-    if (!groups[project.category]) {
-      groups[project.category] = [];
-    }
-
-    groups[project.category].push(project);
-    return groups;
-  }, {});
-};
-
 export function AllProjectsPage({ onBack }: AllProjectsPageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>("UI/UX Design");
-  const groupedProjects = groupProjectsByCategory(projectsData);
-  const categories = Object.keys(groupedProjects);
-  const activeCategory = categories.includes(selectedCategory) ? selectedCategory : categories[0] ?? "";
-  const activeProjects = groupedProjects[activeCategory] ?? [];
+  const { t } = useLanguage();
+  const { projects: projectsData } = useProjects();
+  const [selected, setSelected] = useState<string>("All");
+  const [query, setQuery] = useState("");
+
+  const categories = useMemo(() => ["All", ...new Set(projectsData.map((p) => p.category))] as string[], [projectsData]);
+  const counts = useMemo(() => {
+    const m: Record<string, number> = { All: projectsData.length };
+    projectsData.forEach((p) => (m[p.category] = (m[p.category] ?? 0) + 1));
+    return m;
+  }, [projectsData]);
+
+  const filtered = useMemo(() => {
+    let list: Project[] = projectsData;
+    if (selected !== "All") list = list.filter((p) => p.category === selected);
+    if (query.trim()) {
+      const q = query.toLowerCase();
+      list = list.filter((p) => [p.title, p.description, p.category, ...(p.tools ?? [])].join(" ").toLowerCase().includes(q));
+    }
+    return list;
+  }, [selected, query, projectsData]);
 
   return (
-    <section className="min-h-screen py-24 px-8 bg-gradient-to-b from-white via-purple-50/30 to-lavender-50/50 relative overflow-hidden">
-      <div className="absolute top-20 right-10 w-72 h-72 bg-purple-200/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-40 left-20 w-96 h-96 bg-lavender-200/20 rounded-full blur-3xl"></div>
+    <section className="min-h-screen pt-24 pb-16 px-6 sm:px-8 bg-gradient-to-b from-white via-purple-50/20 to-[#fbf7ff] relative overflow-hidden">
+      <div aria-hidden className="absolute top-20 right-10 w-72 h-72 bg-purple-200/15 rounded-full blur-3xl pointer-events-none" />
+      <div aria-hidden className="absolute bottom-40 left-20 w-96 h-96 bg-purple-100/15 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 mb-10 rounded-full border border-purple-200 bg-white/90 px-5 py-3 text-sm font-medium text-purple-700 shadow-sm transition hover:bg-purple-50"
+          className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 shadow-sm"
         >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Home
+          <ArrowLeft className="w-4 h-4" /> {t.projects.backHome}
         </button>
 
-        {/* Category Filter Buttons */}
-        <div className="mb-12 flex items-center gap-3 flex-wrap">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-6 py-3 rounded-full font-medium text-sm transition ${
-                activeCategory === category
-                  ? "bg-gradient-to-r from-purple-600 to-lavender-500 text-white shadow-lg"
-                  : "bg-white border border-purple-200 text-purple-600 hover:bg-purple-50"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+        <div className="mt-8 text-center max-w-3xl mx-auto">
+          <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 border border-purple-100 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-purple-700 uppercase">
+            <Sparkles className="w-4 h-4" /> {t.projects.allLabel}
+          </span>
+          <h1 className="mt-3 text-3xl sm:text-5xl font-light tracking-tight text-slate-900">
+            {t.projects.allTitle} <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.projects.allAccent}</span>
+          </h1>
+          <p className="mt-3 text-sm sm:text-[15px] leading-7 text-slate-600">{t.projects.allDesc}</p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center space-y-4 mb-16"
-        >
-          <div className="inline-flex items-center gap-2 px-5 py-2 bg-purple-50 rounded-full border border-purple-100">
-            <Sparkles className="w-4 h-4 text-purple-500" />
-            <span className="text-sm tracking-wide text-purple-600 uppercase">{activeCategory}</span>
+        <div className="mt-8 rounded-[1.75rem] bg-white border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => {
+                const active = selected === cat;
+                const label = cat === "All" ? t.projects.allLabel : cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelected(cat)}
+                    aria-pressed={active}
+                    className={`rounded-full px-4 py-2 text-sm font-medium border transition ${active ? "bg-slate-900 text-white border-slate-900 shadow" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}`}
+                  >
+                    {label} <span className={`ml-1 rounded-full px-1.5 py-0.5 text-xs ${active ? "bg-white/15 text-white" : "bg-slate-100 text-slate-600"}`}>{counts[cat] ?? 0}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <label className="relative w-full lg:w-[320px]">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t.projects.searchPlaceholder}
+                className="w-full rounded-full border border-slate-200 bg-slate-50 pl-9 pr-4 py-2.5 text-sm placeholder:text-slate-400 focus:bg-white focus:border-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-100"
+              />
+            </label>
           </div>
 
-          <h2 className="text-5xl font-light">
-            {activeCategory} <span className="bg-gradient-to-r from-purple-600 to-lavender-500 bg-clip-text text-transparent">Projects</span>
-          </h2>
+          <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
+            <span className="inline-flex items-center gap-2"><LayoutGrid className="w-3.5 h-3.5" /> {t.projects.showing} {filtered.length} {t.projects.of} {projectsData.length}</span>
+            {(selected !== "All" || query) && (
+              <button
+                type="button"
+                onClick={() => { setSelected("All"); setQuery(""); }}
+                className="rounded-full bg-slate-900 text-white px-3 py-1 text-xs font-medium hover:bg-black"
+              >
+                {t.projects.clear}
+              </button>
+            )}
+          </div>
+        </div>
 
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Showcasing all my {activeCategory.toLowerCase()} work.
-          </p>
+        <motion.div layout className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project, idx) => (
+              <ProjectCard key={project.id} project={project} index={idx} />
+            ))}
+          </AnimatePresence>
         </motion.div>
 
-        {/* Projects Grid for Selected Category */}
-        <div>
-          <div className="mb-6 flex items-center justify-between">
-            <span className="rounded-full bg-purple-100/80 px-4 py-2 text-sm text-purple-700">
-              {activeProjects.length} project{activeProjects.length > 1 ? "s" : ""}
-            </span>
+        {filtered.length === 0 && (
+          <div className="mt-12 text-center rounded-[1.75rem] bg-white border border-dashed border-slate-300 p-10">
+            <p className="text-sm font-semibold text-slate-700">{t.projects.noMatch}</p>
+            <p className="text-sm text-slate-500 mt-1">{t.projects.noMatchSub}</p>
+            <button type="button" onClick={() => { setSelected("All"); setQuery(""); }} className="mt-4 rounded-full bg-slate-900 text-white px-5 py-2 text-sm font-semibold">{t.projects.reset}</button>
           </div>
+        )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {activeProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
-            ))}
-          </div>
-        </div>
+        <p className="mt-10 text-center text-xs text-slate-500">{t.projects.tip}</p>
       </div>
     </section>
   );

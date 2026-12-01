@@ -1,0 +1,12 @@
+{
+  "name": "Shahd Albasha — Portfolio",
+  "short_name": "Shahd Portfolio",
+  "description": "UI/UX Designer & Frontend Developer — Figma, Flutter, Web",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#9333ea",
+  "icons": [
+    { "src": "/images/cover.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

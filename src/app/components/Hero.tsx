@@ -1,79 +1,137 @@
 import { motion } from "motion/react";
+import { ArrowUpRight, Sparkles, MapPin, Download, Github, Linkedin, Mail } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
 
-export function Hero() {
+interface HeroProps {
+  onViewWork?: () => void;
+}
+
+export function Hero({ onViewWork }: HeroProps) {
+  const { t } = useLanguage();
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-purple-50 via-lavender-50 to-purple-100">
-      {/* Decorative organic shapes */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-purple-200/30 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-10 w-80 h-80 bg-lavender-200/20 rounded-full blur-3xl"></div>
+    <section
+      id="home"
+      className="relative min-h-[92vh] flex items-center overflow-hidden bg-gradient-to-br from-[#fdf7ff] via-[#f5efff] to-[#ede9ff] pt-20"
+      aria-labelledby="hero-title"
+    >
+      <div aria-hidden className="absolute -top-20 -right-20 w-[520px] h-[520px] bg-purple-200/25 rounded-full blur-3xl" />
+      <div aria-hidden className="absolute -bottom-24 -left-20 w-[560px] h-[560px] bg-fuchsia-200/20 rounded-full blur-3xl" />
 
-      {/* Glassmorphism arch frame */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1 }}
-        className="absolute right-0 top-1/2 -translate-y-1/2 w-72 h-80 sm:w-80 sm:h-96 lg:w-[500px] lg:h-[600px] bg-gradient-to-b from-purple-200/40 to-lavender-300/50 rounded-l-full backdrop-blur-md border border-white/30"
+        initial={{ opacity: 0, scale: 0.96, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.9, ease: "easeOut" }}
+        aria-hidden
+        className="absolute right-0 top-1/2 -translate-y-1/2 hidden lg:flex w-[480px] h-[560px] bg-gradient-to-b from-white/55 to-purple-100/45 rounded-l-[3.5rem] backdrop-blur-xl border-y border-l border-white/60 shadow-[0_20px_60px_rgba(124,58,237,0.12)] items-end justify-center p-8"
       >
-        {/* Botanical line art inside arch */}
-        <svg className="absolute bottom-20 left-10 w-24 h-32 opacity-60" viewBox="0 0 100 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M50 10 Q40 30, 30 50 Q20 70, 25 90 Q30 110, 40 130" stroke="#9333ea" strokeWidth="2" fill="none" opacity="0.5"/>
-          <ellipse cx="30" cy="30" rx="8" ry="15" fill="none" stroke="#a855f7" strokeWidth="1.5" opacity="0.4"/>
-          <ellipse cx="25" cy="55" rx="6" ry="12" fill="none" stroke="#a855f7" strokeWidth="1.5" opacity="0.4"/>
-          <ellipse cx="28" cy="75" rx="7" ry="14" fill="none" stroke="#a855f7" strokeWidth="1.5" opacity="0.4"/>
-          <ellipse cx="35" cy="100" rx="8" ry="13" fill="none" stroke="#a855f7" strokeWidth="1.5" opacity="0.4"/>
-        </svg>
+        <div className="w-full rounded-[2rem] bg-white/80 border border-white p-5 shadow-lg">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-semibold tracking-[0.14em] text-purple-600 uppercase">{t.hero.featuredLabel}</p>
+            <span className="inline-flex items-center gap-1 text-xs text-slate-500 font-medium">{t.hero.featuredSub}</span>
+          </div>
+          <div className="mt-3 h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+            <div className="h-full w-[72%] bg-gradient-to-r from-purple-500 to-fuchsia-400 rounded-full" />
+          </div>
+          <div className="mt-4 flex gap-3">
+            <div className="flex-1 rounded-2xl bg-gradient-to-br from-slate-900 to-purple-700 h-20" />
+            <div className="flex-1 rounded-2xl bg-gradient-to-br from-fuchsia-400 to-violet-500 h-20" />
+          </div>
+          <p className="mt-3 text-xs text-slate-500">{t.hero.featuredNote}</p>
+        </div>
       </motion.div>
 
-      {/* Main content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-8 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-[1.05fr_0.9fr] gap-10 items-center">
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
           className="space-y-6"
         >
-          <div className="inline-block px-4 py-1.5 bg-purple-100/50 backdrop-blur-sm rounded-full border border-purple-200/50">
-            <span className="text-sm tracking-wide text-purple-600 uppercase">UI/UX DESIGNER & FULL-STACK DEVELOPER</span>
+          <div className="inline-flex items-center gap-2 rounded-full bg-white border border-purple-200/70 px-3 py-1.5 shadow-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span className="text-xs font-medium text-slate-700">{t.hero.badge}</span>
+            <span className="hidden sm:inline-flex items-center gap-1 text-xs text-slate-500 ml-1"><MapPin className="w-3 h-3" /> Tripoli</span>
           </div>
 
-          <h1 className="space-y-2">
-            <span className="block text-3xl font-light text-gray-600">Hello, I'm</span>
-            <span className="block text-6xl font-bold text-black">Shahd Albasha</span>
-            <span className="block text-4xl text-purple-400 font-light italic mt-2">creative</span>
-          </h1>
+          <div className="space-y-3">
+            <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.14em] text-purple-600 uppercase">
+              <Sparkles className="w-4 h-4" /> {t.hero.subtitle}
+            </p>
+            <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-[50px] font-bold leading-[0.95] tracking-tight text-slate-900">
+              <span className="block font-light text-slate-500 text-2xl sm:text-3xl mb-2">{t.hero.hello}</span>
+              <span className="block">{t.hero.name}</span>
+              <span className="block mt-2 bg-gradient-to-r from-purple-600 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent text-[26px] sm:text-[30px] leading-tight">
+                {t.hero.line1}
+              </span>
+              <span className="block font-light italic text-purple-400 text-[24px] sm:text-[28px]">{t.hero.line2}</span>
+            </h1>
+            <p className="text-[15px] leading-7 text-slate-600 max-w-[58ch]">{t.hero.desc}</p>
+          </div>
 
-          <h2 className="text-xl text-gray-700">UI/UX Designer & Front-end Developer</h2>
-
-          <p className="text-lg text-gray-600 leading-relaxed max-w-xl">
-            I design and build clean, modern, and user-friendly mobile experiences Front-end.
-          </p>
-
-          <div className="flex gap-4 pt-4">
-            <motion.a
-              href="#projects"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-3 bg-purple-500 text-white rounded-full hover:bg-purple-600 transition-colors shadow-lg shadow-purple-200"
+          <div className="flex flex-wrap gap-3 pt-1">
+            <button
+              type="button"
+              onClick={onViewWork}
+              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 hover:bg-black transition"
             >
-              View My Work
-            </motion.a>
-
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-3 bg-white text-purple-600 rounded-full hover:bg-purple-50 transition-colors border border-purple-200"
+              {t.hero.ctaWork} <ArrowUpRight className="w-4 h-4" />
+            </button>
+            <a
+              href="/Shahd-Albasha-CV.pdf"
+              download="Shahd-Albasha-CV.pdf"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 border border-slate-200 hover:bg-slate-50 transition"
             >
-              Contact Me
-            </motion.a>
+              <Download className="w-4 h-4" /> {t.hero.ctaCV}
+            </a>
+            <a
+              href="mailto:shahedal691@gmail.com"
+              className="inline-flex items-center gap-2 rounded-full bg-purple-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-purple-700 transition"
+            >
+              <Mail className="w-4 h-4" /> {t.hero.ctaHello}
+            </a>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 pt-1 text-sm">
+            <span className="inline-flex items-center gap-2 text-slate-600 text-xs">
+              <Github className="w-4 h-4" />
+              <a href="https://github.com/Shahd1982001" target="_blank" rel="noopener noreferrer" className="hover:text-purple-700 underline decoration-slate-300 underline-offset-4">GitHub</a>
+              <span className="text-slate-300">•</span>
+              <Linkedin className="w-4 h-4 text-[#0a66c2]" />
+              <a href="https://www.linkedin.com/in/shahd-albasha-6141b9397/" target="_blank" rel="noopener noreferrer" className="hover:text-purple-700 underline decoration-slate-300 underline-offset-4">LinkedIn</a>
+            </span>
+            <span className="hidden sm:block w-px h-4 bg-slate-200" />
+            <a href="/Shahd-Albasha-CV.pdf" target="_blank" rel="noopener noreferrer" className="text-xs text-slate-500 hover:text-purple-700 underline underline-offset-4">
+              {t.hero.viewCV}
+            </a>
+          </div>
+
+          <div className="flex flex-wrap gap-2 pt-1">
+            {t.hero.tools.map((k: string) => (
+              <span key={k} className="rounded-full bg-purple-50 border border-purple-100 px-3 py-1 text-xs font-medium text-purple-700">{k}</span>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="lg:hidden"
+        >
+          <div className="rounded-[2rem] bg-white border border-purple-100 shadow-xl p-4">
+            <div className="grid grid-cols-3 gap-3">
+              <div className="rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 h-24" />
+              <div className="rounded-2xl bg-gradient-to-br from-fuchsia-500 to-purple-500 h-24" />
+              <div className="rounded-2xl bg-slate-900 h-24 grid place-items-center text-white text-xs font-semibold text-center p-2">8 projects</div>
+            </div>
           </div>
         </motion.div>
       </div>
 
-      {/* Decorative curved lines */}
-      <svg className="absolute bottom-0 left-0 w-full h-32 opacity-20" viewBox="0 0 1200 100" preserveAspectRatio="none">
-        <path d="M0,50 Q300,20 600,50 T1200,50 L1200,100 L0,100 Z" fill="#c084fc" />
-      </svg>
+      <div aria-hidden className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-white to-transparent pointer-events-none" />
     </section>
   );
 }
