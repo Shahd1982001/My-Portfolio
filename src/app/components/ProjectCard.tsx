@@ -47,6 +47,11 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur px-3 py-1 text-xs font-semibold text-slate-700 shadow">
               <ImageIcon className="w-3.5 h-3.5" /> {project.category}
             </span>
+            {project.websiteLink && (
+              <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-600/95 px-2.5 py-1 text-[11px] font-bold tracking-wide text-white shadow">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" /> LIVE
+              </span>
+            )}
             <span className="absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow opacity-0 group-hover:opacity-100 transition">
               <ArrowUpRight className="w-4 h-4 text-slate-700" />
             </span>
