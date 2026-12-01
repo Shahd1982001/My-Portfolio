@@ -13,8 +13,8 @@ export function About() {
 
   return (
     <section id="about" className="py-16 sm:py-20 px-6 sm:px-8 bg-white relative overflow-hidden">
-      <div aria-hidden className="absolute top-10 left-10 w-64 h-64 bg-purple-100/40 rounded-full blur-3xl" />
-      <div aria-hidden className="absolute bottom-10 right-10 w-72 h-72 bg-lavender-100/40 rounded-full blur-3xl" />
+      <div aria-hidden className="absolute top-10 left-10 w-64 h-64 bg-purple-100/40 rounded-full blur-3xl pointer-events-none" />
+      <div aria-hidden className="absolute bottom-10 right-10 w-72 h-72 bg-lavender-100/40 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative">
         <div className="text-center max-w-3xl mx-auto">
@@ -78,11 +78,11 @@ export function About() {
               </div>
             )}
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3 relative z-10">
               <button
                 type="button"
                 onClick={() => setExpanded((v) => !v)}
-                className="inline-flex items-center gap-2 rounded-full bg-white border border-purple-200 px-5 py-2.5 text-sm font-semibold text-purple-700 hover:bg-purple-50 transition"
+                className="inline-flex items-center gap-2 rounded-full bg-white border border-purple-200 px-5 py-2.5 text-sm font-semibold text-purple-700 hover:bg-purple-50 transition cursor-pointer relative z-10"
               >
                 {expanded ? less : more} <ChevronDown className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
               </button>
@@ -145,11 +145,24 @@ export function About() {
                 ))}
               </ul>
 
-              {/* hint when collapsed */}
+              {/* hint when collapsed — clickable */}
               {!expanded && t.about.values.length > 2 && (
-                <p className={`mt-3 text-xs text-purple-600 font-medium ${isRTL ? "text-right" : "text-left"}`}>
-                  +{t.about.values.length - 2} {isRTL ? "المزيد" : "more"} • {more}
-                </p>
+                <button
+                  type="button"
+                  onClick={() => setExpanded(true)}
+                  className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-purple-600 hover:text-purple-700 hover:underline underline-offset-4 transition cursor-pointer ${isRTL ? "flex-row-reverse" : ""}`}
+                >
+                  +{t.about.values.length - 2} {isRTL ? "المزيد" : "more"} • {more} <ChevronDown className="w-3.5 h-3.5" />
+                </button>
+              )}
+              {expanded && (
+                <button
+                  type="button"
+                  onClick={() => setExpanded(false)}
+                  className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-purple-700 transition cursor-pointer ${isRTL ? "flex-row-reverse" : ""}`}
+                >
+                  {less} <ChevronDown className="w-3.5 h-3.5 rotate-180" />
+                </button>
               )}
 
               {expanded && (
