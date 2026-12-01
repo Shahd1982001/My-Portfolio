@@ -22,7 +22,7 @@ export function Hero({ onViewWork }: HeroProps) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.9, ease: "easeOut" }}
         aria-hidden
-        className="absolute right-0 top-1/2 -translate-y-1/2 hidden lg:flex w-[480px] h-[560px] bg-gradient-to-b from-white/55 to-purple-100/45 rounded-l-[3.5rem] backdrop-blur-xl border-y border-l border-white/60 shadow-[0_20px_60px_rgba(124,58,237,0.12)] items-end justify-center p-8"
+        className="absolute right-4 top-1/2 -translate-y-1/2 hidden lg:flex w-[440px] h-[520px] bg-gradient-to-b from-white/65 to-purple-100/50 rounded-[3rem] backdrop-blur-xl border border-white/70 shadow-[0_24px_70px_rgba(124,58,237,0.14)] items-center justify-center p-7"
       >
         <div className="w-full rounded-[2rem] bg-white/80 border border-white p-5 shadow-lg">
           <div className="flex items-center justify-between">
