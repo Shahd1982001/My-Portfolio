@@ -28,7 +28,7 @@ export function Experience() {
         </div>
 
         <div className="mt-8 relative">
-          <div aria-hidden className="absolute left-4 sm:left-6 top-2 bottom-2 w-px bg-gradient-to-b from-purple-200 via-purple-200 to-transparent hidden sm:block" />
+          <div aria-hidden className="absolute start-4 sm:start-6 top-2 bottom-2 w-px bg-gradient-to-b from-purple-200 via-purple-200 to-transparent hidden sm:block" />
           <div className="grid gap-6">
             {visibleItems.map((it: any, idx: number) => {
               const Icon = icons[idx % icons.length];
@@ -41,7 +41,7 @@ export function Experience() {
                   transition={{ duration: 0.45, delay: idx * 0.07 }}
                   className="relative rounded-[1.75rem] bg-white border border-purple-100 shadow-sm hover:shadow-md transition p-6 sm:p-7 sm:pl-10"
                 >
-                  <div className="absolute left-3 sm:left-4 top-7 w-3 h-3 rounded-full bg-purple-600 ring-4 ring-purple-100 hidden sm:block" />
+                  <div className="absolute start-3 sm:start-4 top-7 w-3 h-3 rounded-full bg-purple-600 ring-4 ring-purple-100 hidden sm:block" />
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex gap-3">
                       <span className="hidden sm:grid place-items-center w-10 h-10 rounded-2xl bg-purple-50 border border-purple-100 text-purple-700 shrink-0">
