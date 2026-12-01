@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight, Image as ImageIcon, ExternalLink, Play } from "lucide-react";
 import { Project } from "../data/projectsData";
 import { ProjectDetailsModal } from "./ProjectDetailsModal";
 import { useLanguage } from "../i18n/LanguageContext";
 import { youtubeThumb } from "../../lib/video";
+import { translateText } from "../../lib/translate";
 
 interface ProjectCardProps {
   project: Project;
@@ -14,7 +15,21 @@ interface ProjectCardProps {
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const [open, setOpen] = useState(false);
   const cover = project.imageSrc ?? project.gallery?.[0] ?? youtubeThumb(project.videoLink);
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const [desc, setDesc] = useState(project.description);
+
+  // وصف الكرت يترجم تلقائياً حسب لغة الزائر (مع كاش)
+  useEffect(() => {
+    let alive = true;
+    setDesc(project.description);
+    if (lang === "en") return;
+    translateText(project.description, lang).then((txt) => {
+      if (alive && txt) setDesc(txt);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [lang, project.description]);
 
   return (
     <>
@@ -81,7 +96,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             )}
           </div>
 
-          <p className="mt-2 text-sm leading-6 text-slate-600 line-clamp-3">{project.description}</p>
+          <p className="mt-2 text-sm leading-6 text-slate-600 line-clamp-3" dir={lang === "ar" ? "rtl" : "ltr"}>{desc}</p>
 
           {project.tools?.length ? (
             <div className="mt-4 flex flex-wrap gap-1.5">

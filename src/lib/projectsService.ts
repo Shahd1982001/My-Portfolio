@@ -5,6 +5,27 @@ import { getSupabase, isSupabaseConfigured } from "./supabase";
 const LS_KEY = "portfolio_projects_override";
 
 // نحول صف Supabase → Project
+/** يترجم أخطاء Supabase الشائعة لرسائل عربية واضحة */
+function friendlyError(err: any): Error {
+  const msg = String(err?.message || err || "");
+  if (msg.includes("video_link")) {
+    return new Error("عمود الفيديو غير موجود — شغّلي ملف add-video.sql في Supabase SQL Editor ثم أعيدي المحاولة");
+  }
+  if (msg.includes("permission denied")) {
+    return new Error("صلاحيات ناقصة — شغّلي ملف fix-permissions.sql في Supabase ثم أعيدي المحاولة");
+  }
+  if (msg.includes("duplicate key") || msg.includes("already exists")) {
+    return new Error("هذا الـ id مستعمل من قبل — بدّليه باسم ثاني");
+  }
+  if (msg.includes("JWT") || msg.includes("not authenticated") || msg.includes("row-level security")) {
+    return new Error("جلسة الدخول انتهت — اخرجي وادخلي من جديد");
+  }
+  if (msg.includes("Failed to fetch") || msg.includes("NetworkError")) {
+    return new Error("ما قدرناش نوصلو للسيرفر — تأكدي من الإنترنت");
+  }
+  return new Error(msg || "صار خطأ غير متوقع");
+}
+
 function rowToProject(row: any): Project {
   return {
     id: row.id,
@@ -95,7 +116,7 @@ export async function seedDefaults(): Promise<number> {
     created_at: new Date(now - i * 60_000).toISOString(),
   }));
   const { error } = await supa.from("projects").upsert(rows, { onConflict: "id" });
-  if (error) throw error;
+  if (error) throw friendlyError(error);
   return rows.length;
 }
 
@@ -107,7 +128,7 @@ export async function createProjectRemote(p: Project): Promise<void> {
   }
   const supa = getSupabase()!;
   const { error } = await supa.from("projects").insert(projectToRow(p));
-  if (error) throw error;
+  if (error) throw friendlyError(error);
 }
 
 export async function updateProjectRemote(id: string, p: Project): Promise<void> {
@@ -118,7 +139,7 @@ export async function updateProjectRemote(id: string, p: Project): Promise<void>
   }
   const supa = getSupabase()!;
   const { error } = await supa.from("projects").update(projectToRow(p)).eq("id", id);
-  if (error) throw error;
+  if (error) throw friendlyError(error);
 }
 
 export async function deleteProjectRemote(id: string): Promise<void> {
@@ -128,7 +149,7 @@ export async function deleteProjectRemote(id: string): Promise<void> {
   }
   const supa = getSupabase()!;
   const { error } = await supa.from("projects").delete().eq("id", id);
-  if (error) throw error;
+  if (error) throw friendlyError(error);
 }
 
 // كاتالوج ديناميكي — يطلع أي صنف جديد بروحه
