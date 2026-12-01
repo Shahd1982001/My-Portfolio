@@ -26,6 +26,9 @@ export interface Project {
   imageAlt?: string;
   websiteLink?: string;
   videoLink?: string;
+  facebookLink?: string;
+  instagramLink?: string;
+  tiktokLink?: string;
   appLink?: string;
   apkLink?: string;
   details?: ProjectDetails;
