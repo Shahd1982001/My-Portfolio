@@ -42,6 +42,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
 
   const [projects, setProjects] = useState<Project[]>([]);
   const [dbCount, setDbCount] = useState<number | null>(null);
+  const [dbError, setDbError] = useState<string>("");
   const [editing, setEditing] = useState<Project | null>(null);
   const [form, setForm] = useState<Partial<Project>>(emptyForm);
   const [toolsInput, setToolsInput] = useState("");
@@ -68,6 +69,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
     setProjects(await getProjects());
     const st = await getBackendStatus();
     setDbCount(st.configured ? st.dbCount : null);
+    setDbError(st.error || "");
   };
   useEffect(() => {
     if (authed) load();
@@ -268,7 +270,15 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
       )}
 
       <div className="max-w-6xl mx-auto p-4 sm:p-6 grid lg:grid-cols-[1.1fr_0.9fr] gap-6">
-        {isSupabaseConfigured && dbCount === 0 && (
+        {dbError && (
+          <div className="lg:col-span-2 rounded-2xl border border-red-200 bg-red-50 p-4">
+            <p className="text-sm font-semibold text-red-800">خطأ من قاعدة البيانات: {dbError}</p>
+            <p className="text-xs text-red-700 mt-1">
+              لو مكتوب <code>permission denied</code> → شغّلي ملف <a href="/fix-permissions.sql" target="_blank" rel="noreferrer" className="underline font-semibold">fix-permissions.sql</a> في Supabase SQL Editor ثم refresh.
+            </p>
+          </div>
+        )}
+        {isSupabaseConfigured && dbCount === 0 && !dbError && (
           <div className="lg:col-span-2 rounded-2xl border border-amber-200 bg-amber-50 p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-semibold text-amber-900">قاعدة البيانات فاضية — المشاريع الـ{projects.length} للي تشوفيها من الكود (احتياطي)</p>
