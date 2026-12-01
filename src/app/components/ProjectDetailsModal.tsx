@@ -77,6 +77,8 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
     setImageOpen(true);
   };
 
+  // فيقما/معاينة التصميم تظهر بس لمشاريع UI/UX
+  const isUiUx = /ui\s*\/?\s*ux|واجه|تصميم واجهات/i.test(project.category || "");
   const embed = toEmbedUrl(project.videoLink);
   const directVideo = isDirectVideoFile(project.videoLink);
   const hasPreview = Boolean(main);
@@ -197,12 +199,14 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
                         </div>
                       )}
 
-                      <p className="mt-3 rounded-xl bg-white border border-purple-100 p-3 text-xs leading-5 text-slate-600">
-                        {t.modal.quickPreview}
-                      </p>
+                      {isUiUx && (
+                        <p className="mt-3 rounded-xl bg-white border border-purple-100 p-3 text-xs leading-5 text-slate-600">
+                          {t.modal.quickPreview}
+                        </p>
+                      )}
                     </div>
                   ) : !embed ? (
-                    <div className="p-8 text-center text-sm text-slate-500">Preview coming soon — check Figma links.</div>
+                    <div className="p-8 text-center text-sm text-slate-500">Preview coming soon.</div>
                   ) : null}
                 </div>
 
@@ -228,7 +232,7 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
                         <ExternalLink className="w-4 h-4" /> {t.modal.visitWebsite}
                       </a>
                     )}
-                    {project.designFileLink && (
+                    {project.designFileLink && isUiUx && (
                       <a href={project.designFileLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-white border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50">
                         <Figma className="w-4 h-4" /> {t.modal.viewFigma}
                       </a>
