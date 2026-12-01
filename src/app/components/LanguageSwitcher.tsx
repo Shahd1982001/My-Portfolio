@@ -35,7 +35,7 @@ export function LanguageSwitcher() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.97 }}
             transition={{ duration: 0.18 }}
-            className="absolute right-0 top-[44px] z-50 w-64 rounded-[1.25rem] bg-white border border-slate-200 shadow-xl overflow-hidden"
+            className="absolute end-0 top-[44px] z-50 w-64 rounded-[1.25rem] bg-white border border-slate-200 shadow-xl overflow-hidden"
             role="listbox"
           >
             <div className="p-2 max-h-[360px] overflow-y-auto">

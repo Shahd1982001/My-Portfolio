@@ -75,7 +75,7 @@ export function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: i * 0.05 }}
-              className="group relative overflow-hidden rounded-[1.75rem] bg-white border border-slate-200 p-5 sm:p-6 shadow-sm hover:shadow-lg hover:border-purple-200 transition text-left"
+              className="group relative overflow-hidden rounded-[1.75rem] bg-white border border-slate-200 p-5 sm:p-6 shadow-sm hover:shadow-lg hover:border-purple-200 transition text-start"
             >
               <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${s.color} opacity-80`} />
               <div className="flex items-start justify-between gap-3">

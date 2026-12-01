@@ -22,7 +22,7 @@ export function Hero({ onViewWork }: HeroProps) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.9, ease: "easeOut" }}
         aria-hidden
-        className="absolute right-4 top-1/2 -translate-y-1/2 hidden lg:flex w-[440px] h-[520px] bg-gradient-to-b from-white/65 to-purple-100/50 rounded-[3rem] backdrop-blur-xl border border-white/70 shadow-[0_24px_70px_rgba(124,58,237,0.14)] items-center justify-center p-7"
+        className="absolute end-4 top-1/2 -translate-y-1/2 hidden lg:flex w-[440px] h-[520px] bg-gradient-to-b from-white/65 to-purple-100/50 rounded-[3rem] backdrop-blur-xl border border-white/70 shadow-[0_24px_70px_rgba(124,58,237,0.14)] items-center justify-center p-7"
       >
         <div className="w-full rounded-[2rem] bg-white/80 border border-white p-5 shadow-lg">
           <div className="flex items-center justify-between">
@@ -53,7 +53,7 @@ export function Hero({ onViewWork }: HeroProps) {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
             <span className="text-xs font-medium text-slate-700">{t.hero.badge}</span>
-            <span className="hidden sm:inline-flex items-center gap-1 text-xs text-slate-500 ml-1"><MapPin className="w-3 h-3" /> Tripoli</span>
+            <span className="hidden sm:inline-flex items-center gap-1 text-xs text-slate-500 ms-1"><MapPin className="w-3 h-3" /> Tripoli</span>
           </div>
 
           <div className="space-y-3">
