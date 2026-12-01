@@ -1,14 +1,15 @@
 import { motion } from "motion/react";
 import { useState } from "react";
-import { GraduationCap, Palette, Code2, ArrowUpRight, MapPin, Languages, Award, ChevronDown } from "lucide-react";
+import { GraduationCap, Palette, Code2, ArrowUpRight, MapPin, Languages, Award, ChevronDown, Target } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 
 export function About() {
-  const { t, lang } = useLanguage();
+  const { t, dir } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const common: any = (t as any).common ?? {};
   const more = common.showMore ?? "Show more";
   const less = common.showLess ?? "Show less";
+  const isRTL = dir === "rtl";
 
   return (
     <section id="about" className="py-16 sm:py-20 px-6 sm:px-8 bg-white relative overflow-hidden">
@@ -54,7 +55,6 @@ export function About() {
               })}
             </div>
 
-            {/* Collapsible long text */}
             <div className={expanded ? "" : "line-clamp-3"}>
               <p className="text-[14px] leading-7 text-slate-700">{t.about.p1}</p>
               {expanded && <p className="mt-3 text-[14px] leading-7 text-slate-600">{t.about.p2}</p>}
@@ -62,7 +62,6 @@ export function About() {
 
             {!expanded && <p className="mt-2 text-xs text-slate-500 line-clamp-1">{t.about.p2.slice(0, 70)}…</p>}
 
-            {/* Cards only when expanded to keep page short */}
             {expanded && (
               <div className="mt-6 grid sm:grid-cols-3 gap-3">
                 {t.about.cards.map((card: any) => {
@@ -105,7 +104,7 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.16 }}
-            className="grid gap-4"
+            className="grid gap-4 content-start"
           >
             <div className="rounded-[2rem] bg-slate-900 text-white p-6 sm:p-7">
               <p className="text-sm text-white/70">{t.about.glance}</p>
@@ -125,15 +124,39 @@ export function About() {
               <p className="mt-3 text-xs text-white/50">{t.about.stackNote}</p>
             </div>
 
-            <div className={`rounded-[2rem] bg-white border border-purple-100 p-6 transition-all ${expanded ? "" : "max-h-[110px] overflow-hidden relative"}`}>
-              <p className="text-sm font-semibold text-slate-900">{t.about.valuesTitle}</p>
-              <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
+            {/* تركيزي — Focus card — polished, RTL-aware */}
+            <div className="rounded-[2rem] bg-white border border-purple-100 p-6 sm:p-6 shadow-sm hover:shadow-md hover:border-purple-200 transition-all">
+              <div className={`flex items-center gap-2.5 ${isRTL ? "flex-row-reverse" : ""}`}>
+                <span className="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-purple-50 to-violet-50 border border-purple-100 text-purple-600 shrink-0">
+                  <Target className="w-4 h-4" />
+                </span>
+                <p className={`text-sm font-bold tracking-wide text-slate-900 ${isRTL ? "text-right" : "text-left"}`}>{t.about.valuesTitle}</p>
+              </div>
+
+              <ul className="mt-4 space-y-3">
                 {(expanded ? t.about.values : t.about.values.slice(0, 2)).map((v: string) => (
-                  <li key={v} className="flex gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0" /> {v}</li>
+                  <li
+                    key={v}
+                    className={`flex items-start gap-2.5 text-[14px] leading-6 text-slate-700 ${isRTL ? "flex-row-reverse text-right" : "text-left"}`}
+                  >
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-purple-600 to-violet-400 shrink-0" />
+                    <span className="flex-1">{v}</span>
+                  </li>
                 ))}
               </ul>
-              {!expanded && <div aria-hidden className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-white to-transparent" />}
-              {expanded && <p className="mt-3 text-xs text-slate-500">{t.about.hiring}</p>}
+
+              {/* hint when collapsed */}
+              {!expanded && t.about.values.length > 2 && (
+                <p className={`mt-3 text-xs text-purple-600 font-medium ${isRTL ? "text-right" : "text-left"}`}>
+                  +{t.about.values.length - 2} {isRTL ? "المزيد" : "more"} • {more}
+                </p>
+              )}
+
+              {expanded && (
+                <div className="mt-4 pt-3 border-t border-slate-100">
+                  <p className={`text-xs leading-5 text-slate-500 ${isRTL ? "text-right" : "text-left"}`}>{t.about.hiring}</p>
+                </div>
+              )}
             </div>
           </motion.div>
         </div>
