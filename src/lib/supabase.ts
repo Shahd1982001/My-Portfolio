@@ -1,25 +1,32 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const env = import.meta.env as Record<string, string | undefined>;
 
-export const isSupabaseConfigured = Boolean(url && key);
+const rawUrl = env.VITE_SUPABASE_URL;
+// ندعمو الصيغتين: anon key القديم + publishable key الجديد
+const key =
+  env.VITE_SUPABASE_ANON_KEY ||
+  env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  env.VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY ||
+  "";
+
+const cleanUrl = (rawUrl || "").replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+
+export const isSupabaseConfigured = Boolean(cleanUrl && key);
 
 let client: SupabaseClient | null = null;
 
 export function getSupabase(): SupabaseClient | null {
   if (!isSupabaseConfigured) return null;
   if (!client) {
-    // نعالج لو المستخدم كتب /rest/v1/ في الآخر بالغلط
-    const cleanUrl = url!.replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
-    client = createClient(cleanUrl, key!, {
+    client = createClient(cleanUrl, key, {
       auth: { persistSession: true, autoRefreshToken: true },
     });
   }
   return client;
 }
 
-export const supabaseProjectUrl = url ? url.replace(/\/+$/, "").replace(/\/rest\/v1$/, "") : "";
+export const supabaseProjectUrl = cleanUrl;
 
 /** دخول الداشبورد: Supabase Auth لو مربوط، وإلا وضع محلي */
 export async function signIn(email: string, password: string) {
