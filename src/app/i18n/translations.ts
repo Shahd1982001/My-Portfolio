@@ -83,10 +83,10 @@ export const translations = {
         {
           year: "2021 — 2026",
           title: "Learning journey",
-          org: "C (2022), Java (2022), Graphic Design (2023), Flutter (2023), MongoDB & C# (2024), Digital Drawing (2024), Figma & UI/UX (2024), Photoshop/Illustrator (2025), Web Dev (2026)",
+          org: "C (2022), Java (2022), Graphic Design (2023), Flutter (2023), MongoDB & C# (2024), Digital Drawing (2024), Figma & UI/UX (2024), Photoshop/Illustrator (2025), Web Dev & Blender 3D (2026)",
           desc: "Each year I add a new skill through independent home projects — continuously creating.",
           extra: "Independent home projects — ongoing",
-          tags: ["Figma", "Flutter", "Web"],
+          tags: ["Figma", "Blender", "Web"],
         },
       ],
       seeCV: "See CV",
@@ -190,6 +190,7 @@ export const translations = {
       closeHint: "Click outside or press Esc to close",
       category: "Category",
     },
+    common: { showMore: "Show more", showLess: "Show less" },
   },
   ar: {
     nav: { home: "الرئيسية", about: "عني", projects: "المشاريع", experience: "التعليم", skills: "المهارات", ai: "أدوات الذكاء", contact: "تواصل", cv: "السيرة", downloadCV: "حمّلي السيرة" },
@@ -262,7 +263,7 @@ export const translations = {
         {
           year: "2021 — 2026",
           title: "رحلة التعلم",
-          org: "C (2022)، Java (2022)، تصميم جرافيك (2023)، Flutter (2023)، MongoDB و C# (2024)، رسم رقمي (2024)، Figma و UI/UX (2024)، فوتوشوب/إليستريتور (2025)، تطوير ويب (2026)",
+          org: "C (2022)، Java (2022)، تصميم جرافيك (2023)، Flutter (2023)، MongoDB و C# (2024)، رسم رقمي (2024)، Figma و UI/UX (2024)، فوتوشوب/إليستريتور (2025)، تطوير ويب و Blender ثلاثي الأبعاد (2026)",
           desc: "كل سنة أضيف مهارة جديدة عبر مشاريع منزلية مستقلة — مستمرة في الإبداع.",
           extra: "مشاريع منزلية مستقلة — مستمرة",
           tags: ["Figma", "Flutter", "ويب"],
@@ -366,6 +367,7 @@ export const translations = {
       closeHint: "اضغطي خارج النافذة أو Esc للإغلاق",
       category: "الفئة",
     },
+    common: { showMore: "عرض المزيد", showLess: "عرض أقل" },
   },
   es: {
     nav: { home: "Inicio", about: "Sobre mí", projects: "Proyectos", experience: "Educación", skills: "Habilidades", ai: "IA", contact: "Contacto", cv: "CV", downloadCV: "Descargar CV" },
@@ -434,10 +436,10 @@ export const translations = {
         {
           year: "2021 — 2026",
           title: "Camino de aprendizaje",
-          org: "C (2022), Java (2022), Diseño Gráfico (2023), Flutter (2023), MongoDB y C# (2024), Dibujo Digital (2024), Figma y UI/UX (2024), Photoshop/Illustrator (2025), Desarrollo Web (2026)",
+          org: "C (2022), Java (2022), Diseño Gráfico (2023), Flutter (2023), MongoDB y C# (2024), Dibujo Digital (2024), Figma y UI/UX (2024), Photoshop/Illustrator (2025), Desarrollo Web y Blender 3D (2026)",
           desc: "Cada año añado una nueva habilidad con proyectos independientes en casa — creando continuamente.",
           extra: "Proyectos en casa — en curso",
-          tags: ["Figma", "Flutter", "Web"],
+          tags: ["Figma", "Blender", "Web"],
         },
       ],
       seeCV: "Ver CV",
@@ -538,6 +540,7 @@ export const translations = {
       closeHint: "Haz clic fuera o pulsa Esc para cerrar",
       category: "Categoría",
     },
+    common: { showMore: "Ver más", showLess: "Ver menos" },
   },
   ru: {
     nav: { home: "Главная", about: "Обо мне", projects: "Проекты", experience: "Образование", skills: "Навыки", ai: "ИИ", contact: "Контакты", cv: "Резюме", downloadCV: "Скачать резюме" },
@@ -606,7 +609,7 @@ export const translations = {
         {
           year: "2021 — 2026",
           title: "Путь обучения",
-          org: "C (2022), Java (2022), Графический дизайн (2023), Flutter (2023), MongoDB и C# (2024), Цифровой рисунок (2024), Figma и UI/UX (2024), Photoshop/Illustrator (2025), Веб (2026)",
+          org: "C (2022), Java (2022), Графический дизайн (2023), Flutter (2023), MongoDB и C# (2024), Цифровой рисунок (2024), Figma и UI/UX (2024), Photoshop/Illustrator (2025), Веб и Blender 3D (2026)",
           desc: "Каждый год добавляю новый навык через домашние проекты — постоянно создаю.",
           extra: "Домашние проекты — продолжаются",
           tags: ["Figma", "Flutter", "Веб"],
@@ -710,6 +713,7 @@ export const translations = {
       closeHint: "Клик вне окна или Esc",
       category: "Категория",
     },
+    common: { showMore: "Показать ещё", showLess: "Свернуть" },
   },
   fr: {
     nav: { home: "Accueil", about: "À propos", projects: "Projets", experience: "Éducation", skills: "Compétences", ai: "IA", contact: "Contact", cv: "CV", downloadCV: "Télécharger CV" },
@@ -778,10 +782,10 @@ export const translations = {
         {
           year: "2021 — 2026",
           title: "Parcours d'apprentissage",
-          org: "C (2022), Java (2022), Design Graphique (2023), Flutter (2023), MongoDB & C# (2024), Dessin Numérique (2024), Figma & UI/UX (2024), Photoshop/Illustrator (2025), Dév. Web (2026)",
+          org: "C (2022), Java (2022), Design Graphique (2023), Flutter (2023), MongoDB & C# (2024), Dessin Numérique (2024), Figma & UI/UX (2024), Photoshop/Illustrator (2025), Dév. Web et Blender 3D (2026)",
           desc: "Chaque année j'ajoute une nouvelle compétence via des projets maison — création continue.",
           extra: "Projets maison — en cours",
-          tags: ["Figma", "Flutter", "Web"],
+          tags: ["Figma", "Blender", "Web"],
         },
       ],
       seeCV: "Voir CV",
@@ -882,6 +886,7 @@ export const translations = {
       closeHint: "Cliquez dehors ou Esc",
       category: "Catégorie",
     },
+    common: { showMore: "Voir plus", showLess: "Voir moins" },
   },
   zh: {
     nav: { home: "首页", about: "关于", projects: "项目", experience: "教育", skills: "技能", ai: "AI工具", contact: "联系", cv: "简历", downloadCV: "下载简历" },
@@ -950,7 +955,7 @@ export const translations = {
         {
           year: "2021 — 2026",
           title: "学习之旅",
-          org: "C (2022)、Java (2022)、平面设计(2023)、Flutter(2023)、MongoDB与C#(2024)、数字绘画(2024)、Figma与UI/UX(2024)、Photoshop/Illustrator(2025)、网页开发(2026)",
+          org: "C (2022)、Java (2022)、平面设计(2023)、Flutter(2023)、MongoDB与C#(2024)、数字绘画(2024)、Figma与UI/UX(2024)、Photoshop/Illustrator(2025)、网页开发与 Blender 3D (2026)",
           desc: "每年通过家庭独立项目增加一项新技能 — 持续创作。",
           extra: "家庭项目 — 进行中",
           tags: ["Figma", "Flutter", "网页"],
@@ -1054,6 +1059,7 @@ export const translations = {
       closeHint: "点击外部或按Esc关闭",
       category: "类别",
     },
+    common: { showMore: "查看更多", showLess: "收起" },
   },
   it: {
     nav: { home: "Home", about: "Chi sono", projects: "Progetti", experience: "Formazione", skills: "Competenze", ai: "IA", contact: "Contatti", cv: "CV", downloadCV: "Scarica CV" },
@@ -1122,10 +1128,10 @@ export const translations = {
         {
           year: "2021 — 2026",
           title: "Percorso di apprendimento",
-          org: "C (2022), Java (2022), Graphic Design (2023), Flutter (2023), MongoDB e C# (2024), Disegno Digitale (2024), Figma e UI/UX (2024), Photoshop/Illustrator (2025), Sviluppo Web (2026)",
+          org: "C (2022), Java (2022), Graphic Design (2023), Flutter (2023), MongoDB e C# (2024), Disegno Digitale (2024), Figma e UI/UX (2024), Photoshop/Illustrator (2025), Sviluppo Web e Blender 3D (2026)",
           desc: "Ogni anno aggiungo una nuova competenza tramite progetti casalinghi — creazione continua.",
           extra: "Progetti casalinghi — in corso",
-          tags: ["Figma", "Flutter", "Web"],
+          tags: ["Figma", "Blender", "Web"],
         },
       ],
       seeCV: "Vedi CV",
@@ -1226,6 +1232,7 @@ export const translations = {
       closeHint: "Clicca fuori o Esc",
       category: "Categoria",
     },
+    common: { showMore: "Mostra altro", showLess: "Mostra meno" },
   },
   de: {
     nav: { home: "Start", about: "Über mich", projects: "Projekte", experience: "Bildung", skills: "Fähigkeiten", ai: "KI", contact: "Kontakt", cv: "Lebenslauf", downloadCV: "CV herunterladen" },
@@ -1294,10 +1301,10 @@ export const translations = {
         {
           year: "2021 — 2026",
           title: "Lernweg",
-          org: "C (2022), Java (2022), Grafikdesign (2023), Flutter (2023), MongoDB & C# (2024), Digitales Zeichnen (2024), Figma & UI/UX (2024), Photoshop/Illustrator (2025), Webentwicklung (2026)",
+          org: "C (2022), Java (2022), Grafikdesign (2023), Flutter (2023), MongoDB & C# (2024), Digitales Zeichnen (2024), Figma & UI/UX (2024), Photoshop/Illustrator (2025), Webentwicklung & Blender 3D (2026)",
           desc: "Jedes Jahr füge ich eine neue Fähigkeit durch unabhängige Heimprojekte hinzu — kontinuierlich kreierend.",
           extra: "Heimprojekte — laufend",
-          tags: ["Figma", "Flutter", "Web"],
+          tags: ["Figma", "Blender", "Web"],
         },
       ],
       seeCV: "CV ansehen",
@@ -1398,6 +1405,7 @@ export const translations = {
       closeHint: "Außerhalb klicken oder Esc",
       category: "Kategorie",
     },
+    common: { showMore: "Mehr anzeigen", showLess: "Weniger anzeigen" },
   },
 } as const;
 

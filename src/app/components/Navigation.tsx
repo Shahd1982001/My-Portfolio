@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
@@ -62,7 +62,14 @@ export function Navigation() {
 
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
         <a href="#home" className="flex items-center gap-3 shrink-0">
-          <span className="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-lavender-500 text-white font-bold text-sm shadow-md">SA</span>
+          <img
+            src="/logo-shahd-primary.png"
+            alt="Shahd Albasha — SA logo"
+            className="w-9 h-9 rounded-xl object-contain bg-white border border-purple-100 shadow-sm p-0.5"
+            width={36}
+            height={36}
+            loading="eager"
+          />
           <span className="hidden sm:block leading-none">
             <span className="block text-[15px] font-semibold tracking-tight text-slate-900">Shahd Albasha</span>
             <span className="block text-xs text-purple-600 truncate max-w-[140px]">{t.hero.subtitle}</span>
@@ -97,15 +104,6 @@ export function Navigation() {
             className="hidden sm:inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-black transition"
           >
             {t.nav.cv}
-          </a>
-          <a
-            href="/Shahd-Albasha-CV.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-purple-200 text-purple-700 hover:bg-purple-50 transition"
-            aria-label="Download CV"
-          >
-            <Download className="w-4 h-4" />
           </a>
 
           <button
@@ -151,15 +149,17 @@ export function Navigation() {
                   </a>
                 ))}
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <a href="mailto:shahedal691@gmail.com" className="rounded-full bg-slate-900 text-white text-center px-4 py-3 text-sm font-semibold">
+              <div className="mt-4">
+                <a
+                  href="mailto:shahedal691@gmail.com"
+                  className="block rounded-full bg-slate-900 text-white text-center px-4 py-3 text-sm font-semibold"
+                >
                   Email
                 </a>
-                <a href="https://wa.me/218921230934" target="_blank" rel="noopener noreferrer" className="rounded-full bg-white border border-slate-200 text-center px-4 py-3 text-sm font-semibold">
-                  WhatsApp
-                </a>
               </div>
-              <a href="/Shahd-Albasha-CV.pdf" download className="mt-3 block text-center text-xs font-medium text-purple-700 underline">{t.nav.downloadCV}</a>
+              <a href="/Shahd-Albasha-CV.pdf" download className="mt-3 block text-center text-xs font-medium text-purple-700 underline">
+                {t.nav.downloadCV}
+              </a>
             </motion.div>
           </>
         )}

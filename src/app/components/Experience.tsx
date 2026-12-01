@@ -1,12 +1,20 @@
 import { motion } from "motion/react";
-import { Briefcase, GraduationCap, Award, Calendar, ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { Briefcase, GraduationCap, Award, Calendar, ArrowUpRight, ChevronDown } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 
 export function Experience() {
   const { t } = useLanguage();
   const icons = [GraduationCap, Briefcase, Award];
+  const [expanded, setExpanded] = useState(false);
+  const common: any = (t as any).common ?? {};
+  const more = common.showMore ?? "Show more";
+  const less = common.showLess ?? "Show less";
+
+  const visibleItems = expanded ? t.experience.items : t.experience.items.slice(0, 1);
+
   return (
-    <section id="experience" className="py-16 sm:py-24 px-6 sm:px-8 bg-gradient-to-b from-white to-purple-50/30 relative overflow-hidden">
+    <section id="experience" className="py-16 sm:py-20 px-6 sm:px-8 bg-gradient-to-b from-white to-purple-50/30 relative overflow-hidden">
       <div aria-hidden className="absolute top-10 left-10 w-72 h-72 bg-purple-200/15 rounded-full blur-3xl" />
       <div className="max-w-6xl mx-auto relative">
         <div className="max-w-3xl">
@@ -19,10 +27,10 @@ export function Experience() {
           <p className="mt-3 text-sm sm:text-[15px] leading-7 text-slate-600">{t.experience.desc}</p>
         </div>
 
-        <div className="mt-10 relative">
+        <div className="mt-8 relative">
           <div aria-hidden className="absolute left-4 sm:left-6 top-2 bottom-2 w-px bg-gradient-to-b from-purple-200 via-purple-200 to-transparent hidden sm:block" />
           <div className="grid gap-6">
-            {t.experience.items.map((it: any, idx: number) => {
+            {visibleItems.map((it: any, idx: number) => {
               const Icon = icons[idx % icons.length];
               return (
                 <motion.div
@@ -42,16 +50,16 @@ export function Experience() {
                       <div>
                         <p className="text-xs font-semibold tracking-[0.12em] text-purple-600 uppercase">{it.year}</p>
                         <h3 className="text-[17px] font-semibold text-slate-900 mt-1">{it.title}</h3>
-                        <p className="text-sm text-slate-500 mt-1">{it.org}</p>
+                        <p className="text-sm text-slate-500 mt-1 line-clamp-2">{it.org}</p>
                       </div>
                     </div>
                     <a href="/Shahd-Albasha-CV.pdf" target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-purple-700 hover:underline">
                       {t.experience.seeCV} <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
-                  <p className="mt-4 text-sm leading-6 text-slate-700">{it.desc}</p>
+                  <p className="mt-3 text-sm leading-6 text-slate-700 line-clamp-2">{it.desc}</p>
                   <p className="mt-1 text-xs leading-6 text-slate-500">{it.extra}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {it.tags.map((tag: string) => (
                       <span key={tag} className="rounded-full bg-slate-900 text-white px-3 py-1 text-xs font-medium">{tag}</span>
                     ))}
@@ -60,7 +68,20 @@ export function Experience() {
               );
             })}
           </div>
-          <p className="mt-6 text-center text-xs text-slate-500">{t.experience.footer} — <a href="/Shahd-Albasha-CV.pdf" className="underline hover:text-purple-700">PDF</a></p>
+
+          {/* Expand toggle to keep page short */}
+          <div className="mt-6 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              className="inline-flex items-center gap-2 rounded-full bg-white border border-purple-200 px-6 py-2.5 text-sm font-semibold text-purple-700 hover:bg-purple-50 transition"
+            >
+              {expanded ? less : more} ({expanded ? t.experience.items.length : `${t.experience.items.length - 1} more`})
+              <ChevronDown className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
+            </button>
+          </div>
+
+          <p className="mt-4 text-center text-xs text-slate-500">{t.experience.footer} — <a href="/Shahd-Albasha-CV.pdf" className="underline hover:text-purple-700">PDF</a></p>
         </div>
       </div>
     </section>

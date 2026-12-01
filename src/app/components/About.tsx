@@ -1,11 +1,17 @@
 import { motion } from "motion/react";
-import { GraduationCap, Palette, Code2, ArrowUpRight, MapPin, Languages, Award } from "lucide-react";
+import { useState } from "react";
+import { GraduationCap, Palette, Code2, ArrowUpRight, MapPin, Languages, Award, ChevronDown } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 
 export function About() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const [expanded, setExpanded] = useState(false);
+  const common: any = (t as any).common ?? {};
+  const more = common.showMore ?? "Show more";
+  const less = common.showLess ?? "Show less";
+
   return (
-    <section id="about" className="py-16 sm:py-24 px-6 sm:px-8 bg-white relative overflow-hidden">
+    <section id="about" className="py-16 sm:py-20 px-6 sm:px-8 bg-white relative overflow-hidden">
       <div aria-hidden className="absolute top-10 left-10 w-64 h-64 bg-purple-100/40 rounded-full blur-3xl" />
       <div aria-hidden className="absolute bottom-10 right-10 w-72 h-72 bg-lavender-100/40 rounded-full blur-3xl" />
 
@@ -48,30 +54,49 @@ export function About() {
               })}
             </div>
 
-            <p className="text-[14px] leading-7 text-slate-700">{t.about.p1}</p>
-            <p className="mt-3 text-[14px] leading-7 text-slate-600">{t.about.p2}</p>
-
-            <div className="mt-6 grid sm:grid-cols-3 gap-3">
-              {t.about.cards.map((card: any) => {
-                const icons = [Palette, Code2, Award];
-                const Icon = icons[t.about.cards.indexOf(card) % icons.length];
-                return (
-                  <div key={card.title} className="rounded-2xl bg-white border border-purple-100 p-4">
-                    <Icon className="w-5 h-5 text-purple-600" />
-                    <p className="mt-2 text-sm font-semibold text-slate-900">{card.title}</p>
-                    <p className="text-xs leading-5 text-slate-600 mt-1">{card.desc}</p>
-                  </div>
-                );
-              })}
+            {/* Collapsible long text */}
+            <div className={expanded ? "" : "line-clamp-3"}>
+              <p className="text-[14px] leading-7 text-slate-700">{t.about.p1}</p>
+              {expanded && <p className="mt-3 text-[14px] leading-7 text-slate-600">{t.about.p2}</p>}
             </div>
 
+            {!expanded && <p className="mt-2 text-xs text-slate-500 line-clamp-1">{t.about.p2.slice(0, 70)}…</p>}
+
+            {/* Cards only when expanded to keep page short */}
+            {expanded && (
+              <div className="mt-6 grid sm:grid-cols-3 gap-3">
+                {t.about.cards.map((card: any) => {
+                  const icons = [Palette, Code2, Award];
+                  const Icon = icons[t.about.cards.indexOf(card) % icons.length];
+                  return (
+                    <div key={card.title} className="rounded-2xl bg-white border border-purple-100 p-4">
+                      <Icon className="w-5 h-5 text-purple-600" />
+                      <p className="mt-2 text-sm font-semibold text-slate-900">{card.title}</p>
+                      <p className="text-xs leading-5 text-slate-600 mt-1">{card.desc}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-slate-900 text-white px-5 py-2.5 text-sm font-semibold hover:bg-black transition">
-                {t.about.ctaProjects} <ArrowUpRight className="w-4 h-4" />
-              </a>
-              <a href="/Shahd-Albasha-CV.pdf" download className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
-                {t.about.ctaCV}
-              </a>
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                className="inline-flex items-center gap-2 rounded-full bg-white border border-purple-200 px-5 py-2.5 text-sm font-semibold text-purple-700 hover:bg-purple-50 transition"
+              >
+                {expanded ? less : more} <ChevronDown className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
+              </button>
+              {expanded && (
+                <>
+                  <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-slate-900 text-white px-5 py-2.5 text-sm font-semibold hover:bg-black transition">
+                    {t.about.ctaProjects} <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                  <a href="/Shahd-Albasha-CV.pdf" download className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
+                    {t.about.ctaCV}
+                  </a>
+                </>
+              )}
             </div>
           </motion.div>
 
@@ -92,22 +117,23 @@ export function About() {
                   </div>
                 ))}
               </div>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {t.about.stack.map((tag: string) => (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {(expanded ? t.about.stack : t.about.stack.slice(0, 3)).map((tag: string) => (
                   <span key={tag} className="rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-medium">{tag}</span>
                 ))}
               </div>
-              <p className="mt-4 text-xs text-white/50">{t.about.stackNote}</p>
+              <p className="mt-3 text-xs text-white/50">{t.about.stackNote}</p>
             </div>
 
-            <div className="rounded-[2rem] bg-white border border-purple-100 p-6">
+            <div className={`rounded-[2rem] bg-white border border-purple-100 p-6 transition-all ${expanded ? "" : "max-h-[110px] overflow-hidden relative"}`}>
               <p className="text-sm font-semibold text-slate-900">{t.about.valuesTitle}</p>
               <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
-                {t.about.values.map((v: string) => (
+                {(expanded ? t.about.values : t.about.values.slice(0, 2)).map((v: string) => (
                   <li key={v} className="flex gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0" /> {v}</li>
                 ))}
               </ul>
-              <p className="mt-3 text-xs text-slate-500">{t.about.hiring}</p>
+              {!expanded && <div aria-hidden className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-white to-transparent" />}
+              {expanded && <p className="mt-3 text-xs text-slate-500">{t.about.hiring}</p>}
             </div>
           </motion.div>
         </div>

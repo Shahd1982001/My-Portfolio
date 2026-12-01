@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-500 text-white font-bold text-sm">SA</span>
+              <img src="/logo-shahd-primary.png" alt="SA logo" className="w-9 h-9 rounded-xl object-contain bg-white p-0.5 border border-white/20" width={36} height={36} loading="lazy" />
               <span className="font-semibold tracking-tight">Shahd Albasha</span>
               <span className="text-xs text-white/60 border border-white/15 rounded-full px-2 py-0.5">{t.footer.role}</span>
             </div>

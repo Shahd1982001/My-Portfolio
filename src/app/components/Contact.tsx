@@ -34,7 +34,7 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-16 sm:py-24 px-6 sm:px-8 bg-gradient-to-b from-[#fbf7ff] to-white relative overflow-hidden">
+    <section id="contact" className="py-16 sm:py-20 px-6 sm:px-8 bg-gradient-to-b from-[#fbf7ff] to-white relative overflow-hidden">
       <div aria-hidden className="absolute top-10 left-10 w-72 h-72 bg-purple-200/15 rounded-full blur-3xl" />
       <div aria-hidden className="absolute bottom-10 right-10 w-72 h-72 bg-lavender-200/15 rounded-full blur-3xl" />
 
@@ -59,9 +59,6 @@ export function Contact() {
             </a>
             <a href="/Shahd-Albasha-CV.pdf" download className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
               <FileText className="w-4 h-4" /> {t.contact.ctaCV}
-            </a>
-            <a href="https://wa.me/218921230934" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
-              <Phone className="w-4 h-4" /> {t.contact.ctaWhatsApp}
             </a>
           </div>
         </motion.div>

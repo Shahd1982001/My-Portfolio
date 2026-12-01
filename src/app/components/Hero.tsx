@@ -94,11 +94,7 @@ export function Hero({ onViewWork }: HeroProps) {
             </a>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2 text-sm">
-            <a href="/Shahd-Albasha-CV.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-purple-700 underline underline-offset-4">
-              {t.hero.viewCV}
-            </a>
-            <span className="hidden sm:block w-px h-4 bg-slate-200" />
+          <div className="flex flex-wrap items-center gap-4 pt-1 text-sm">
             <span className="inline-flex items-center gap-2 text-slate-600 text-xs">
               <Github className="w-4 h-4" />
               <a href="https://github.com/Shahd1982001" target="_blank" rel="noopener noreferrer" className="hover:text-purple-700 underline decoration-slate-300 underline-offset-4">GitHub</a>
@@ -106,6 +102,10 @@ export function Hero({ onViewWork }: HeroProps) {
               <Linkedin className="w-4 h-4 text-[#0a66c2]" />
               <a href="https://www.linkedin.com/in/shahd-albasha-6141b9397/" target="_blank" rel="noopener noreferrer" className="hover:text-purple-700 underline decoration-slate-300 underline-offset-4">LinkedIn</a>
             </span>
+            <span className="hidden sm:block w-px h-4 bg-slate-200" />
+            <a href="/Shahd-Albasha-CV.pdf" target="_blank" rel="noopener noreferrer" className="text-xs text-slate-500 hover:text-purple-700 underline underline-offset-4">
+              {t.hero.viewCV}
+            </a>
           </div>
 
           <div className="flex flex-wrap gap-2 pt-1">
