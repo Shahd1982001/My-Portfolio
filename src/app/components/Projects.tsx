@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
 import { Sparkles, ArrowUpRight, LayoutGrid } from "lucide-react";
-import { projectsData } from "../data/projectsData";
-import { ProjectCard } from "./ProjectCard";
 import { useLanguage } from "../i18n/LanguageContext";
+import { useProjects } from "../hooks/useProjects";
+import { ProjectCard } from "./ProjectCard";
 
 interface ProjectsProps {
   onViewMore: () => void;
@@ -10,7 +10,8 @@ interface ProjectsProps {
 
 export function Projects({ onViewMore }: ProjectsProps) {
   const { t } = useLanguage();
-  const featured = projectsData.slice(0, 4);
+  const { projects, categories } = useProjects();
+  const featured = projects.slice(0, 4);
 
   return (
     <section
@@ -18,8 +19,8 @@ export function Projects({ onViewMore }: ProjectsProps) {
       className="py-16 sm:py-24 px-6 sm:px-8 bg-gradient-to-b from-white via-purple-50/25 to-[#fbf7ff] relative overflow-hidden"
       aria-labelledby="projects-title"
     >
-      <div aria-hidden className="absolute top-24 right-10 w-72 h-72 bg-purple-200/20 rounded-full blur-3xl" />
-      <div aria-hidden className="absolute bottom-40 left-10 w-96 h-96 bg-lavender-200/15 rounded-full blur-3xl" />
+      <div aria-hidden className="absolute top-24 right-10 w-72 h-72 bg-purple-200/20 rounded-full blur-3xl pointer-events-none" />
+      <div aria-hidden className="absolute bottom-40 left-10 w-96 h-96 bg-lavender-200/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative">
         <motion.div
@@ -37,7 +38,8 @@ export function Projects({ onViewMore }: ProjectsProps) {
           </h2>
           <p className="text-sm sm:text-[15px] leading-7 text-slate-600">{t.projects.desc}</p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
-            {t.projects.categories.map((c: string) => (
+            {/* ديناميكي: أي كاتالوج جديد ينضاف يطلع هنا تلقائيا */}
+            {categories.map((c: string) => (
               <span key={c} className="rounded-full bg-white border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600">{c}</span>
             ))}
           </div>
@@ -53,9 +55,9 @@ export function Projects({ onViewMore }: ProjectsProps) {
           <button
             type="button"
             onClick={onViewMore}
-            className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 hover:bg-black transition"
+            className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 hover:bg-black transition cursor-pointer"
           >
-            <LayoutGrid className="w-4 h-4" /> {t.projects.viewAll} {projectsData.length} {t.projects.projectsWord} <ArrowUpRight className="w-4 h-4" />
+            <LayoutGrid className="w-4 h-4" /> {t.projects.viewAll} {projects.length} {t.projects.projectsWord} <ArrowUpRight className="w-4 h-4" />
           </button>
           <p className="text-xs text-slate-500">{t.projects.filterHint}</p>
         </div>

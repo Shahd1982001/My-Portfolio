@@ -12,21 +12,34 @@ import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { SiteSparkles } from "./components/SiteSparkles";
 import { SplashScreen } from "./components/SplashScreen";
+import { AdminDashboard } from "./components/AdminDashboard";
 import { LanguageProvider } from "./i18n/LanguageContext";
 
 function AppInner() {
   const [showAllProjects, setShowAllProjects] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
+  const [showAdmin, setShowAdmin] = useState(() => window.location.hash === "#admin");
+  const [showSplash, setShowSplash] = useState(!showAdmin);
 
   const handleSplashComplete = () => setShowSplash(false);
 
   useEffect(() => {
     if (window.location.hash === "#projects") setShowAllProjects(true);
+    if (window.location.hash === "#admin") setShowAdmin(true);
+    const onHash = () => {
+      setShowAdmin(window.location.hash === "#admin");
+      if (window.location.hash === "#admin") setShowSplash(false);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [showAllProjects]);
+  }, [showAllProjects, showAdmin]);
+
+  if (showAdmin) {
+    return <AdminDashboard onBack={() => { window.location.hash = ""; setShowAdmin(false); }} />;
+  }
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-white selection:bg-purple-200 selection:text-purple-900">

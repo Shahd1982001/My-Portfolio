@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowLeft, Sparkles, Search, LayoutGrid } from "lucide-react";
-import { projectsData, Project } from "../data/projectsData";
+import { Project } from "../data/projectsData";
 import { ProjectCard } from "./ProjectCard";
 import { useLanguage } from "../i18n/LanguageContext";
+import { useProjects } from "../hooks/useProjects";
 
 interface AllProjectsPageProps {
   onBack: () => void;
@@ -11,15 +12,16 @@ interface AllProjectsPageProps {
 
 export function AllProjectsPage({ onBack }: AllProjectsPageProps) {
   const { t } = useLanguage();
+  const { projects: projectsData } = useProjects();
   const [selected, setSelected] = useState<string>("All");
   const [query, setQuery] = useState("");
 
-  const categories = useMemo(() => ["All", ...new Set(projectsData.map((p) => p.category))] as string[], []);
+  const categories = useMemo(() => ["All", ...new Set(projectsData.map((p) => p.category))] as string[], [projectsData]);
   const counts = useMemo(() => {
     const m: Record<string, number> = { All: projectsData.length };
     projectsData.forEach((p) => (m[p.category] = (m[p.category] ?? 0) + 1));
     return m;
-  }, []);
+  }, [projectsData]);
 
   const filtered = useMemo(() => {
     let list: Project[] = projectsData;
@@ -29,12 +31,12 @@ export function AllProjectsPage({ onBack }: AllProjectsPageProps) {
       list = list.filter((p) => [p.title, p.description, p.category, ...(p.tools ?? [])].join(" ").toLowerCase().includes(q));
     }
     return list;
-  }, [selected, query]);
+  }, [selected, query, projectsData]);
 
   return (
     <section className="min-h-screen pt-24 pb-16 px-6 sm:px-8 bg-gradient-to-b from-white via-purple-50/20 to-[#fbf7ff] relative overflow-hidden">
-      <div aria-hidden className="absolute top-20 right-10 w-72 h-72 bg-purple-200/15 rounded-full blur-3xl" />
-      <div aria-hidden className="absolute bottom-40 left-20 w-96 h-96 bg-purple-100/15 rounded-full blur-3xl" />
+      <div aria-hidden className="absolute top-20 right-10 w-72 h-72 bg-purple-200/15 rounded-full blur-3xl pointer-events-none" />
+      <div aria-hidden className="absolute bottom-40 left-20 w-96 h-96 bg-purple-100/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative">
         <button

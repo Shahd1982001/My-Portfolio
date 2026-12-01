@@ -5,7 +5,8 @@ export const PROJECT_CATEGORIES = [
   "Graphic Design",
 ] as const;
 
-export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+// ديناميكي: أي كاتالوج جديد تضيفيه من الداشبورد يطلع بروحه فلتر
+export type ProjectCategory = string;
 
 export interface ProjectDetails {
   en?: string;
@@ -50,7 +51,7 @@ export function createProject(project: Omit<Project, "gradient"> & { gradient?: 
     id: "unique-project-id",
     title: "Project name",
     description: "A short description shown on the project card.",
-    category: "Graphic Design",
+    category: "فيديو", // أو Snap Filter / دعوات / أي اسم — يطلع فلتر جديد تلقائيا
     tools: ["Photoshop", "Illustrator"],
     imageSrc: "/images/project-cover.png",
     imageAlt: "Project preview",
@@ -67,8 +68,7 @@ export function createProject(project: Omit<Project, "gradient"> & { gradient?: 
   Notes:
   - Add the image files to public/images first.
   - Keep id unique and use lowercase letters with hyphens.
-  - Use one of the categories from PROJECT_CATEGORIES.
-  - Add only links that apply to the project.
+  - category حر: أي صنف جديد يظهر كفلتر وحده.
 */
 
 export const projectsData: Project[] = [
