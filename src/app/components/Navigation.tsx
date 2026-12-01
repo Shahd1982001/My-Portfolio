@@ -67,7 +67,7 @@ export function Navigation() {
           </span>
           <span className="hidden sm:block leading-none">
             <span className="block text-[15px] font-semibold tracking-tight text-slate-900">Shahd Albasha</span>
-            <span className="block text-xs text-purple-600">UI/UX • Frontend</span>
+            <span className="block text-xs text-purple-600">IT Graduate • UI/UX learning</span>
           </span>
         </a>
 
@@ -97,17 +97,20 @@ export function Navigation() {
         {/* CTA + mobile toggle */}
         <div className="flex items-center gap-2">
           <a
-            href="mailto:shahedal691@gmail.com?subject=Project%20inquiry%20from%20portfolio"
+            href="/Shahd-Albasha-CV.pdf"
+            download
             className="hidden sm:inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow hover:bg-black transition"
           >
-            Hire me
+            CV
           </a>
           <a
-            href="#contact"
+            href="/Shahd-Albasha-CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-purple-200 text-purple-700 hover:bg-purple-50 transition"
-            aria-label="Contact"
+            aria-label="Download CV"
           >
-            <Download className="w-4 h-4 rotate-180" />
+            <Download className="w-4 h-4" />
           </a>
 
           <button
@@ -158,11 +161,12 @@ export function Navigation() {
                 <a href="mailto:shahedal691@gmail.com" className="rounded-full bg-slate-900 text-white text-center px-4 py-3 text-sm font-semibold">
                   Email me
                 </a>
-                <a href="https://wa.me/218918701397" target="_blank" rel="noopener noreferrer" className="rounded-full bg-white border border-slate-200 text-center px-4 py-3 text-sm font-semibold">
+                <a href="https://wa.me/218921230934" target="_blank" rel="noopener noreferrer" className="rounded-full bg-white border border-slate-200 text-center px-4 py-3 text-sm font-semibold">
                   WhatsApp
                 </a>
               </div>
-              <p className="mt-4 text-center text-xs text-slate-500">Available for freelance • Reply within 24h</p>
+              <a href="/Shahd-Albasha-CV.pdf" download className="mt-3 block text-center text-xs font-medium text-purple-700 underline">Download CV (PDF)</a>
+              <p className="mt-2 text-center text-xs text-slate-500">Learning • open to internship</p>
             </motion.div>
           </>
         )}

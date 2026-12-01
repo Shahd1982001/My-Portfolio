@@ -34,7 +34,8 @@ export function Projects({ onViewMore }: ProjectsProps) {
             Featured <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">Projects</span>
           </h2>
           <p className="text-sm sm:text-[15px] leading-7 text-slate-600">
-            A curated set — UI/UX, web & graphic. Tap any card for bilingual case study, tools & Figma links.
+            مشاريع تعليمية — UI/UX وويب وجرافيك. اضغطي على أي بطاقة لقراءة الوصف عربي/إنجليزي وروابط Figma.
+            <br className="hidden sm:block" />Student practice work — tap any card for bilingual notes & Figma links. Feedback welcome!
           </p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             {["UI/UX Design", "Website", "Graphic Design"].map((c) => (
