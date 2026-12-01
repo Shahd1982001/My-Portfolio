@@ -17,7 +17,7 @@ import {
   signOutAdmin,
   getSessionEmail,
 } from "../../lib/supabase";
-import { LogOut, Plus, Pencil, Trash2, Save, X, Database, Image as ImageIcon, Upload, Loader2, HelpCircle, Smartphone } from "lucide-react";
+import { LogOut, Plus, Pencil, Trash2, Save, X, Database, Image as ImageIcon, Upload, Loader2, HelpCircle, Smartphone, Eye, EyeOff } from "lucide-react";
 import { youtubeThumb } from "../../lib/video";
 
 const LOCAL_PASS = (import.meta.env.VITE_ADMIN_PASS as string) || "shahd2025";
@@ -39,6 +39,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
   const [email, setEmail] = useState((import.meta.env.VITE_ADMIN_EMAIL as string) || "");
   const [pass, setPass] = useState("");
   const [authError, setAuthError] = useState("");
+  const [showPass, setShowPass] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const [projects, setProjects] = useState<Project[]>([]);
@@ -255,14 +256,25 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
               className="mt-4 w-full rounded-full border border-slate-200 px-4 py-2.5 text-sm"
             />
           )}
-          <input
-            value={pass}
-            onChange={(e) => setPass(e.target.value)}
-            type="password"
-            autoComplete="current-password"
-            placeholder="كلمة المرور"
-            className="mt-2 w-full rounded-full border border-slate-200 px-4 py-2.5 text-sm"
-          />
+          <div className="relative mt-2">
+            <input
+              value={pass}
+              onChange={(e) => setPass(e.target.value)}
+              type={showPass ? "text" : "password"}
+              autoComplete="current-password"
+              placeholder="كلمة المرور"
+              className="w-full rounded-full border border-slate-200 px-4 py-2.5 pr-11 text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPass((v) => !v)}
+              aria-label={showPass ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
+              className="absolute right-2 top-1/2 -translate-y-1/2 grid place-items-center w-8 h-8 rounded-full text-slate-500 hover:bg-slate-100"
+            >
+              {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
+          <p className="mt-1.5 text-[11px] text-slate-400 text-center">اضغطي أيقونة العين 👁️ باش تشوفي الباسورد</p>
           {authError && <p className="mt-2 text-xs text-red-600">{authError}</p>}
           <button disabled={busy} className="mt-3 w-full rounded-full bg-slate-900 text-white py-2.5 text-sm font-semibold disabled:opacity-60 flex items-center justify-center gap-2">
             {busy && <Loader2 className="w-4 h-4 animate-spin" />} دخول
