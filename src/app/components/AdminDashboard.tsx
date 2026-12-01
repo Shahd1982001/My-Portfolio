@@ -368,7 +368,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
             {projects.map((p) => (
               <div key={p.id} className="rounded-2xl bg-white border border-slate-200 p-4 flex gap-3">
                 {p.imageSrc ? (
-                  <img src={p.imageSrc} alt="" className="w-16 h-16 rounded-xl object-cover border shrink-0" />
+                  <img src={p.imageSrc} alt="" loading="lazy" decoding="async" className="w-16 h-16 rounded-xl object-cover border shrink-0 bg-slate-100" />
                 ) : (
                   <span className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-100 to-fuchsia-100 grid place-items-center shrink-0"><ImageIcon className="w-5 h-5 text-purple-600" /></span>
                 )}
