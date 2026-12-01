@@ -11,6 +11,7 @@ create table if not exists projects (
   image_src text,
   image_alt text,
   website_link text,
+  video_link text,
   app_link text,
   apk_link text,
   prototype_link text,

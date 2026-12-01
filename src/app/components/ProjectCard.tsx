@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowUpRight, Image as ImageIcon, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Image as ImageIcon, ExternalLink, Play } from "lucide-react";
 import { Project } from "../data/projectsData";
 import { ProjectDetailsModal } from "./ProjectDetailsModal";
 import { useLanguage } from "../i18n/LanguageContext";
+import { youtubeThumb } from "../../lib/video";
 
 interface ProjectCardProps {
   project: Project;
@@ -12,7 +13,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const [open, setOpen] = useState(false);
-  const cover = project.imageSrc ?? project.gallery?.[0];
+  const cover = project.imageSrc ?? project.gallery?.[0] ?? youtubeThumb(project.videoLink);
   const { t } = useLanguage();
 
   return (
@@ -49,6 +50,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <span className="absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow opacity-0 group-hover:opacity-100 transition">
               <ArrowUpRight className="w-4 h-4 text-slate-700" />
             </span>
+            {project.videoLink && (
+              <span className="pointer-events-none absolute inset-0 grid place-items-center">
+                <span className="grid place-items-center w-14 h-14 rounded-full bg-white/90 backdrop-blur shadow-lg group-hover:scale-110 transition">
+                  <Play className="w-6 h-6 text-purple-700 fill-purple-700 translate-x-0.5" />
+                </span>
+              </span>
+            )}
           </div>
         ) : (
           <div className={`h-40 bg-gradient-to-br ${project.gradient} grid place-items-center text-white`}>

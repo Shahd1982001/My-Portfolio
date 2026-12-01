@@ -4,6 +4,7 @@ import { Sparkles, X, ExternalLink, Figma } from "lucide-react";
 import { Project } from "../data/projectsData";
 import { ImageModal } from "./ImageModal";
 import { useLanguage } from "../i18n/LanguageContext";
+import { toEmbedUrl, isDirectVideoFile } from "../../lib/video";
 
 interface Props {
   isOpen: boolean;
@@ -51,6 +52,8 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
     setImageOpen(true);
   };
 
+  const embed = toEmbedUrl(project.videoLink);
+  const directVideo = isDirectVideoFile(project.videoLink);
   const hasPreview = Boolean(main);
   const detailLang = lang === "ar" && project.details?.ar ? project.details.ar : project.details?.en;
 
@@ -100,6 +103,24 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
 
               <div className={`grid ${isMobile ? "grid-cols-1" : "lg:grid-cols-[1.15fr_0.95fr]"} gap-0 overflow-y-auto`}>
                 <div className="bg-slate-50">
+                  {embed && (
+                    <div className="p-3 sm:p-4 pb-0">
+                      <div className="relative aspect-video overflow-hidden rounded-[1.5rem] border border-slate-200 bg-black shadow-sm">
+                        {directVideo ? (
+                          <video src={project.videoLink} controls playsInline className="h-full w-full object-contain" />
+                        ) : (
+                          <iframe
+                            src={embed}
+                            title={`${project.title} video`}
+                            className="absolute inset-0 h-full w-full"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                            allowFullScreen
+                            loading="lazy"
+                          />
+                        )}
+                      </div>
+                    </div>
+                  )}
                   {hasPreview ? (
                     <div className="p-3 sm:p-4">
                       <button
@@ -135,9 +156,9 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
                         {t.modal.quickPreview}
                       </p>
                     </div>
-                  ) : (
+                  ) : !embed ? (
                     <div className="p-8 text-center text-sm text-slate-500">Preview coming soon — check Figma links.</div>
-                  )}
+                  ) : null}
                 </div>
 
                 <div className="p-4 sm:p-6 space-y-4">

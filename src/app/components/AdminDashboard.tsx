@@ -17,7 +17,8 @@ import {
   signOutAdmin,
   getSessionEmail,
 } from "../../lib/supabase";
-import { LogOut, Plus, Pencil, Trash2, Save, X, Database, Image as ImageIcon, Upload, Loader2 } from "lucide-react";
+import { LogOut, Plus, Pencil, Trash2, Save, X, Database, Image as ImageIcon, Upload, Loader2, HelpCircle, Smartphone } from "lucide-react";
+import { youtubeThumb } from "../../lib/video";
 
 const LOCAL_PASS = (import.meta.env.VITE_ADMIN_PASS as string) || "shahd2025";
 
@@ -157,9 +158,10 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
         category: form.category!.trim(), // أي اسم جديد = فلتر جديد تلقائيا
         tools: toolsInput.split(",").map((s) => s.trim()).filter(Boolean),
         gradient: form.gradient || "from-purple-400 to-pink-400",
-        imageSrc: form.imageSrc || undefined,
+        imageSrc: form.imageSrc || youtubeThumb(form.videoLink) || undefined,
         imageAlt: form.imageAlt || form.title,
         websiteLink: form.websiteLink || undefined,
+        videoLink: form.videoLink || undefined,
         appLink: form.appLink || undefined,
         apkLink: form.apkLink || undefined,
         prototypeLink: form.prototypeLink || undefined,
@@ -270,6 +272,26 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
       )}
 
       <div className="max-w-6xl mx-auto p-4 sm:p-6 grid lg:grid-cols-[1.1fr_0.9fr] gap-6">
+        <details className="lg:col-span-2 rounded-2xl bg-white border border-purple-100 p-4">
+          <summary className="cursor-pointer text-sm font-semibold flex items-center gap-2 text-purple-800">
+            <HelpCircle className="w-4 h-4" /> دليل سريع — شن معنى كل خانة؟
+          </summary>
+          <div className="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-xs leading-6 text-slate-600">
+            <p><b>id</b> — اسم داخلي بالإنجليزي، ما يتغير بعد الحفظ (مثال: video-omar-2026).</p>
+            <p><b>العنوان</b> — اللي يظهر كبير على الكرت.</p>
+            <p><b>الكاتالوج</b> — أهم خانة: أي كلمة تكتبيها (فيديو / دعوات / Snap Filter) تولّي فلتر جديد في الموقع. تقدري تختاري من الموجودين.</p>
+            <p><b>الوصف</b> — سطرين يظهرو على الكرت.</p>
+            <p><b>الأدوات</b> — بفاصلة: Figma, Photoshop.</p>
+            <p><b>صورة المشروع</b> — اضغطي «رفع» واختاري من الجهاز (يترفع لـ Supabase)، أو حطي مسار /images/....</p>
+            <p><b>رابط فيديو</b> — YouTube أو Drive: يظهر مشغّل فيديو داخل صفحة المشروع، والغلاف يجي تلقائي.</p>
+            <p><b>رابط Figma / الموقع</b> — أزرار تظهر في نافذة المشروع.</p>
+            <p><b>تفاصيل AR / EN</b> — النص الطويل داخل نافذة المشروع (عربي وإنجليزي).</p>
+            <p className="sm:col-span-2 flex items-start gap-2 rounded-xl bg-emerald-50 border border-emerald-100 p-2.5 text-emerald-800">
+              <Smartphone className="w-4 h-4 mt-0.5 shrink-0" />
+              <span>يخدم من التليفون 100%: افتحي نفس الرابط وزيدي <code>#admin</code>، وكل شي يتحفظ في السحابة مباشرة.</span>
+            </p>
+          </div>
+        </details>
         {dbError && (
           <div className="lg:col-span-2 rounded-2xl border border-red-200 bg-red-50 p-4">
             <p className="text-sm font-semibold text-red-800">خطأ من قاعدة البيانات: {dbError}</p>
@@ -379,6 +401,10 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
 
             <input value={form.designFileLink || ""} onChange={(e) => setForm({ ...form, designFileLink: e.target.value })} placeholder="رابط Figma (اختياري)" className={input} />
             <input value={form.websiteLink || ""} onChange={(e) => setForm({ ...form, websiteLink: e.target.value })} placeholder="رابط الموقع (اختياري)" className={input} />
+            <div>
+              <input value={form.videoLink || ""} onChange={(e) => setForm({ ...form, videoLink: e.target.value })} placeholder="رابط فيديو — YouTube / Drive / Vimeo (اختياري)" className={`${input} w-full`} />
+              <p className="mt-1 text-[11px] text-slate-400">يشتغل مع YouTube وVimeo وGoogle Drive — الغلاف يجي تلقائي من يوتيوب</p>
+            </div>
 
             <textarea value={form.details?.en || ""} onChange={(e) => setForm({ ...form, details: { ...form.details, en: e.target.value } })} placeholder="تفاصيل EN" rows={2} className={input} />
             <textarea value={form.details?.ar || ""} onChange={(e) => setForm({ ...form, details: { ...form.details, ar: e.target.value } })} placeholder="تفاصيل AR" rows={2} className={input} dir="rtl" />

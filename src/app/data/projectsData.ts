@@ -25,6 +25,7 @@ export interface Project {
   imageSrc?: string;
   imageAlt?: string;
   websiteLink?: string;
+  videoLink?: string;
   appLink?: string;
   apkLink?: string;
   details?: ProjectDetails;
