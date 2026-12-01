@@ -5,6 +5,7 @@ import { Project } from "../data/projectsData";
 import { ImageModal } from "./ImageModal";
 import { useLanguage } from "../i18n/LanguageContext";
 import { toEmbedUrl, isDirectVideoFile, platformName } from "../../lib/video";
+import { translateText } from "../../lib/translate";
 
 interface Props {
   isOpen: boolean;
@@ -55,7 +56,26 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
   const embed = toEmbedUrl(project.videoLink);
   const directVideo = isDirectVideoFile(project.videoLink);
   const hasPreview = Boolean(main);
-  const detailLang = lang === "ar" && project.details?.ar ? project.details.ar : project.details?.en;
+  // نص التفاصيل: لو في ترجمة مكتوبة يدوياً نستعملوها، وإلا نترجمو تلقائياً من الإنجليزي
+  const manualDetail = lang === "ar" ? project.details?.ar : undefined;
+  const [autoDetail, setAutoDetail] = useState("");
+  useEffect(() => {
+    let alive = true;
+    const base = project.details?.en || "";
+    if (!isOpen || manualDetail || !base || lang === "en") {
+      setAutoDetail("");
+      return;
+    }
+    translateText(base, lang).then((t) => {
+      if (alive) setAutoDetail(t);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [isOpen, lang, manualDetail, project.id, project.details?.en]);
+
+  const detailLang = manualDetail || (lang === "en" ? project.details?.en : autoDetail || project.details?.en);
+  const detailDir = lang === "ar" ? "rtl" : "ltr";
 
   return (
     <AnimatePresence>
@@ -180,7 +200,7 @@ export function ProjectDetailsModal({ isOpen, project, onClose }: Props) {
                   {detailLang && (
                     <div className="rounded-2xl bg-white border border-slate-200 p-4">
                       <h3 className="text-xs font-semibold tracking-[0.14em] text-slate-500 uppercase">{t.modal.category}</h3>
-                      <p className="mt-2 text-sm leading-6 text-slate-700" dir={lang === "ar" ? "rtl" : "ltr"}>{detailLang}</p>
+                      <p className="mt-2 text-sm leading-6 text-slate-700" dir={detailDir}>{detailLang}</p>
                     </div>
                   )}
 

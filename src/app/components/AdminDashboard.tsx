@@ -120,7 +120,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
   };
   const startEdit = (p: Project) => {
     setEditing(p);
-    setForm({ ...p, details: { ...(p.details || {}) } });
+    setForm({ ...p, details: { en: p.details?.en || p.details?.ar || "", ar: "" } });
     setToolsInput((p.tools ?? []).join(", "));
   };
 
@@ -194,7 +194,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
         apkLink: form.apkLink || undefined,
         prototypeLink: form.prototypeLink || undefined,
         designFileLink: form.designFileLink || undefined,
-        details: { en: form.details?.en || "", ar: form.details?.ar || "" },
+        details: { en: (form.details?.en || "").trim(), ar: "" },
         gallery: form.gallery || [],
       };
       if (editing) await updateProjectRemote(editing.id, project);
@@ -324,7 +324,7 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
             <p><b>صورة المشروع</b> — اضغطي «رفع» واختاري من الجهاز (يترفع لـ Supabase)، أو حطي مسار /images/....</p>
             <p><b>فيديو المشروع</b> — YouTube / TikTok / Instagram / Facebook / Drive، أو ارفعي ملف (حتى 50MB). يظهر مشغّل داخل صفحة المشروع؛ ولو المنصة ما تسمحش بالتضمين يظهر زر يفتحه.</p>
             <p><b>رابط Figma / الموقع</b> — أزرار تظهر في نافذة المشروع.</p>
-            <p><b>تفاصيل AR / EN</b> — النص الطويل داخل نافذة المشروع (عربي وإنجليزي).</p>
+            <p><b>التفاصيل</b> — اكتبيها مرة وحدة بالإنجليزي؛ الموقع يترجمها تلقائياً للغة الزائر.</p>
             <p className="sm:col-span-2 flex items-start gap-2 rounded-xl bg-emerald-50 border border-emerald-100 p-2.5 text-emerald-800">
               <Smartphone className="w-4 h-4 mt-0.5 shrink-0" />
               <span>يخدم من التليفون 100%: افتحي نفس الرابط وزيدي <code>#admin</code>، وكل شي يتحفظ في السحابة مباشرة.</span>
@@ -454,8 +454,18 @@ export function AdminDashboard({ onBack }: { onBack: () => void }) {
               </p>
             </div>
 
-            <textarea value={form.details?.en || ""} onChange={(e) => setForm({ ...form, details: { ...form.details, en: e.target.value } })} placeholder="تفاصيل EN" rows={2} className={input} />
-            <textarea value={form.details?.ar || ""} onChange={(e) => setForm({ ...form, details: { ...form.details, ar: e.target.value } })} placeholder="تفاصيل AR" rows={2} className={input} dir="rtl" />
+            <div>
+              <textarea
+                value={form.details?.en || ""}
+                onChange={(e) => setForm({ ...form, details: { en: e.target.value, ar: "" } })}
+                placeholder="التفاصيل — اكتبي بالإنجليزي، والموقع يترجمها تلقائياً"
+                rows={4}
+                className={`${input} w-full`}
+              />
+              <p className="mt-1 text-[11px] text-slate-400">
+                ✨ لغة وحدة بس: الموقع يترجمها تلقائياً حسب لغة الزائر (عربي، فرنسي، روسي…)
+              </p>
+            </div>
 
             <div className="flex gap-2">
               <button onClick={handleSave} disabled={busy} className="flex-1 rounded-full bg-slate-900 text-white py-2.5 text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60">
