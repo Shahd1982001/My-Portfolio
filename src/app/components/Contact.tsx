@@ -50,7 +50,7 @@ export function Contact() {
             {t.contact.label}
           </span>
           <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-slate-900">
-            {t.contact.title} <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.contact.titleAccent}</span>
+            {t.contact.title} <span className="grad-text bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent font-semibold">{t.contact.titleAccent}</span>
           </h2>
           <p className="text-sm sm:text-[15px] leading-7 text-slate-600">{t.contact.desc}</p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
