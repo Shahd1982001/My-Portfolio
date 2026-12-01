@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Navigation } from "./components/Navigation";
 import { Hero } from "./components/Hero";
@@ -12,7 +12,10 @@ import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { SiteSparkles } from "./components/SiteSparkles";
 import { SplashScreen } from "./components/SplashScreen";
-import { AdminDashboard } from "./components/AdminDashboard";
+// الداشبورد يتحمّل غير لمن تحتاجه — الموقع العام ما يدفعش ثمنه
+const AdminDashboard = lazy(() =>
+  import("./components/AdminDashboard").then((m) => ({ default: m.AdminDashboard }))
+);
 import { LanguageProvider } from "./i18n/LanguageContext";
 
 function AppInner() {
@@ -38,7 +41,17 @@ function AppInner() {
   }, [showAllProjects, showAdmin]);
 
   if (showAdmin) {
-    return <AdminDashboard onBack={() => { window.location.hash = ""; setShowAdmin(false); }} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen grid place-items-center bg-[#fbf7ff]">
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-purple-300 border-t-purple-600" />
+          </div>
+        }
+      >
+        <AdminDashboard onBack={() => { window.location.hash = ""; setShowAdmin(false); }} />
+      </Suspense>
+    );
   }
 
   return (
