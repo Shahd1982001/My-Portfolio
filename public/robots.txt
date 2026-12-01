@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shahd-albasha.netlify.app/sitemap.xml
+Disallow: /#admin
+
+Sitemap: https://shahdalbsha-portfolio.vercel.app/sitemap.xml
